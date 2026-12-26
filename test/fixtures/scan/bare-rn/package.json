@@ -1,0 +1,1 @@
+{ "name": "bare-rn", "dependencies": { "react-native": "0.77.0", "@react-navigation/native": "^7.0.0", "react": "19.0.0" } }

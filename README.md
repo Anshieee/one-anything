@@ -15,12 +15,34 @@ one-anything is a CLI for that question. It does not translate code.
 
 | Command | What it is for | State |
 | --- | --- | --- |
-| `scan` | Read an app, without running it, and list what One has for each route, package and component | in progress |
+| `scan` | Read an app, without running it, and list what One has for each route, package and component | **works** |
 | `record` | Play the original in headless Chrome and keep its words, links, controls, status codes and errors | in progress |
 | `check` | Play the port the same way and exit 1 on any difference | in progress |
 | `report` | Show both side by side in one HTML file | in progress |
 
 **This is day one.** The commands land one at a time, and this table changes when one works. Watch the repository or pick up an [open issue](https://github.com/fatihuzuntas/one-anything/issues).
+
+## Scan an app
+
+Not on npm yet, so run it from a clone. It needs Node 22.13 or later and nothing else.
+
+```sh
+git clone https://github.com/fatihuzuntas/one-anything
+node one-anything/bin/one-anything.js scan path/to/your/app
+```
+
+Part of what it says about [Next.js Commerce](https://github.com/vercel/commerce):
+
+```text
+Source: Next.js app router (package.json depends on "next"; app/ has page or route files). 66 source files read.
+
+Routes: 16 from app/
+  /[page]                app/[page]/page.tsx -> routes/[page]/index.tsx
+  /api/revalidate        app/api/revalidate/route.ts -> routes/api/revalidate+api.ts
+  loading                app/search/loading.tsx -> ?  [needs a person]
+```
+
+Every mapping comes from One's own docs at one commit. Where they say nothing, `scan` says "not covered in One's docs" and does not guess. [What it reads and what it cannot see](docs/scan.md)
 
 ## The first example
 

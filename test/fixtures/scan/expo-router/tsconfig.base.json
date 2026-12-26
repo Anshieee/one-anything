@@ -1,0 +1,1 @@
+{ "compilerOptions": { "paths": { "~lib/*": ["./lib/*"], "shared": ["./lib/helper.ts"] } } }

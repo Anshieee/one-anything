@@ -1,0 +1,8 @@
+{
+  // Expo template, with comments and trailing commas
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true, /* yes */
+    "paths": { "@/*": ["./*"], },
+  },
+}
