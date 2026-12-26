@@ -1,0 +1,14 @@
+{
+  "name": "one-anything",
+  "version": "0.1.0",
+  "description": "Move a React app to One and check that the port still behaves like the original.",
+  "type": "module",
+  "bin": { "one-anything": "bin/one-anything.js" },
+  "files": ["bin", "src", "skills", "docs/*.md", "CHANGELOG.md"],
+  "engines": { "node": ">=22.13" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" },
+  "keywords": ["one", "onejs", "expo", "react-native", "nextjs", "react", "migration", "port", "cli"],
+  "author": "Fatih Uzuntaş (https://fatihuzuntas.me)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/fatihuzuntas/one-anything.git" }
+}
