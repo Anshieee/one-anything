@@ -3,6 +3,17 @@ import { join, relative, sep } from 'node:path'
 
 export const SOURCE_EXT = /\.(jsx?|tsx?|mjs|cjs|mts|cts)$/
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', 'web-build', 'ios', 'android', 'Pods', 'DerivedData'])
+const READ_DOT_DIRS = new Set(['.storybook'])
+
+// Config, tooling and test files: their imports are not the app's packages.
+// scripts/ and e2e/ only at the top: deeper down they may be routes, such as app/scripts/page.tsx.
+const TOOLING_DIRS = /(^|\/)(__tests__|__mocks__|\.storybook)\/|^(scripts|e2e)\//
+const TOOLING_FILE = /(\.config|\.(test|spec|stories))\.[cm]?[jt]sx?$|^\.?(eslintrc|babelrc|prettierrc)(\.[cm]?[jt]s)?$|^(jest|vitest)\.setup(\.\w+)?\.[cm]?[jt]sx?$|^webpack\.[\w.-]+\.[cm]?[jt]s$|^setupTests\.[cm]?[jt]sx?$/
+
+/** True for a config, tooling or test file (forward-slash path relative to the app). */
+export function isTooling(rel) {
+  return TOOLING_DIRS.test(rel) || TOOLING_FILE.test(rel.split('/').pop())
+}
 
 /** Every source file under root, as forward-slash paths relative to root. Never leaves root. */
 export function listSources(root) {
@@ -17,7 +28,7 @@ export function listSources(root) {
     let entries
     try { entries = readdirSync(dir, { withFileTypes: true }) } catch { return }
     for (const entry of entries.sort((a, b) => (a.name < b.name ? -1 : 1))) {
-      if (entry.name.startsWith('.')) continue
+      if (entry.name.startsWith('.') && !READ_DOT_DIRS.has(entry.name)) continue
       const full = join(dir, entry.name)
       let isDir = entry.isDirectory()
       let isFile = entry.isFile()
@@ -91,7 +102,9 @@ export function aliasMatcher(root) {
     const opts = cfg.compilerOptions ?? {}
     const dir = join(file, '..')
     if (typeof opts.baseUrl === 'string' && baseUrl === null) baseUrl = join(dir, opts.baseUrl)
-    for (const key of Object.keys(opts.paths ?? {})) {
+    for (const [key, targets] of Object.entries(opts.paths ?? {})) {
+      // Paths that only point at type declarations or node_modules name a package, not app code.
+      if ([targets].flat().every((t) => typeof t !== 'string' || /\.d\.[cm]?ts$|(^|\/)node_modules\//.test(t))) continue
       if (key.endsWith('*')) prefixes.push(key.slice(0, -1))
       else exact.add(key)
     }

@@ -1,0 +1,1 @@
+{ "compilerOptions": { "paths": { "one": ["./types/one.d.ts"], "react": ["./node_modules/@types/react"] } } }

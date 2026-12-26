@@ -57,6 +57,61 @@ test('JSX closing tags do not swallow following code', () => {
   assert.deepEqual(specs(src), ['after-jsx'])
 })
 
+test('JSX text with a lone backtick, quote or apostrophe hides neither the line nor the file', () => {
+  const src = [
+    'const A = () => <p>Press ` to start</p>; import x from "same-line"',
+    "const B = () => <div>Don't <b>\"stop</b> {'\\''}</div>",
+    'import y from "next-line"',
+  ].join('\n')
+  assert.deepEqual(specs(src), ['same-line', 'next-line'])
+})
+
+test('nested JSX, JSX expressions and attributes are read as code where they hold code', () => {
+  const src = `
+    const A = () => (
+      <Outer prop={require('in-attr')} label="it's / fine" {...rest}>
+        text with \` and ' and "
+        {items.map((i) => <Inner key={i}>{i > 2 ? import('in-child') : null}</Inner>)}
+        <>fragment ' text</>
+        {/* import z from 'in-jsx-comment' */}
+      </Outer>
+    )
+    import after from 'after-jsx'
+  `
+  assert.deepEqual(specs(src), ['in-attr', 'in-child', 'after-jsx'])
+})
+
+test('generics, comparisons and arrow functions in .tsx are not JSX', () => {
+  const src = `
+    const id = <T,>(x: T) => x
+    const id2 = <T extends object>(x: T) => x
+    const less = a < b && c > d
+    if (i <n) {}
+    const f = async (x: number): Promise<number> => x
+    const s = useState<string>('')
+    type Fn = <T>(x: T) => T
+    import last from 'last-pkg'
+  `
+  assert.deepEqual(specs(src), ['last-pkg'])
+})
+
+test('a .ts file reads <T>value as a type assertion, not JSX', () => {
+  const src = "const x = <Foo>bar\nimport y from 'after-cast'\n"
+  assert.deepEqual(findImports(src, { jsx: false }).imports.map((i) => i.spec), ['after-cast'])
+})
+
+test("'use server' is a directive only at the top of a file or a function body", () => {
+  const dir = (src) => findImports(src).directives.has('use server')
+  assert.ok(dir("'use server'\nexport async function a() {}"))
+  assert.ok(dir("'use strict';\n'use server';\n"))
+  assert.ok(dir("export async function a() {\n  'use server'\n  return 1\n}"))
+  assert.ok(dir("const a = async () => { 'use server'; return 1 }"))
+  assert.ok(!dir("const s = 'use server'"))
+  assert.ok(!dir("const o = { 'use server': true }"))
+  assert.ok(!dir("function f() { return 'use server' }"))
+  assert.ok(!dir("import x from 'y'\n'use server'\n"))
+})
+
 test('import type and inline type names are type only', () => {
   const { imports } = findImports(`
     import type { Href } from 'expo-router'
@@ -81,4 +136,11 @@ test('collects identifiers and strings for env variables and directives', () => 
   assert.ok(ids.has('EXPO_PUBLIC_A'))
   assert.ok(strings.has('VITE_B'))
   assert.ok(strings.has('use server'))
+})
+
+test('deeply nested broken JSX is read in reasonable time and the imports before it are kept', () => {
+  const started = performance.now()
+  const { imports } = findImports(`import a from 'a'\n${'x = <a b={'.repeat(400)}`)
+  assert.deepEqual(imports.map((x) => x.spec), ['a'])
+  assert.ok(performance.now() - started < 2000)
 })

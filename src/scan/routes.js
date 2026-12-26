@@ -141,8 +141,11 @@ export function mapRoutes(kind, files, infos) {
     const pages = firstRoot(files, ['pages', 'src/pages'])
     if (app) add(app, mapNextApp)
     if (pages) add(pages, mapNextPages)
-    const mw = files.find((f) => /^(src\/)?middleware\.[jt]s$/.test(f))
-    if (mw) routes.push(route(mw, `_middleware${mw.match(/\.[jt]s$/)[0]}`, { note: "Next.js config.matcher has no One equivalent in the docs; _middleware runs for every request below its folder" }))
+    // Next.js 16 renamed middleware.ts to proxy.ts.
+    for (const mw of files.filter((f) => /^(src\/)?(middleware|proxy)\.[jt]s$/.test(f))) {
+      const renamed = /proxy\.[jt]s$/.test(mw) ? 'proxy.ts is Next.js 16\'s name for middleware. ' : ''
+      routes.push(route(mw, `_middleware${mw.match(/\.[jt]s$/)[0]}`, { note: `${renamed}Next.js config.matcher has no One equivalent in the docs; _middleware runs for every request below its folder` }))
+    }
   } else {
     note = kind === 'unknown' ? null : 'Routes are declared in code here; scan reads file routes only.'
   }

@@ -12,7 +12,8 @@
   },
   "packages": {
     "one": { "status": "built-in", "one": "The One CLI carries the framework; no package.json entry is needed", "doc": "upgrade.md#1-install-the-one-cli" },
-    "react": { "status": "built-in", "one": "react (One apps are React components; One's docs import hooks from 'react')", "doc": "app-model.md" },
+    "react": { "status": "built-in", "one": "React, bundled with the One framework package", "doc": "faq.md#why-does-one-build-with-bun-and-its-own-c-core" },
+    "react-native-web": { "status": "built-in", "one": "Not needed: One has no react-native-web layer", "doc": "faq.md#why-does-one-build-with-bun-and-its-own-c-core" },
     "expo": { "status": "built-in", "one": "Not needed: One does not need Expo, Metro or React Native UI packages", "doc": "native/migrating-to-one.md" },
     "expo-router": { "status": "built-in", "one": "Built-in file routing, routes.ts, Link, Stack, Tabs, useRouter, loader", "doc": "native/migrating-to-one.md#package-map" },
     "expo-application": { "status": "built-in", "one": "One.AppInfo", "doc": "native/app-info.md", "platforms": { "ios": "Yes", "macos": "Yes", "android": "Yes", "linux": "Yes", "web": "Version only" } },
@@ -76,10 +77,11 @@
     "text": "Other libraries with native code are not compiled yet. Move CocoaPods modules to Swift packages or .swift imports, Android modules to .kt imports or a Nitro package."
   },
   "primitives": {
-    "View": { "one": "Semantic HTML (main, section, div, ...); set display: 'flex' where layout depends on it", "doc": "upgrade.md#4-replace-react-native-primitives-with-html-css-and-ui" },
+    "View": { "one": "Semantic HTML (main, section, div)", "note": "Set display: 'flex' where layout depends on it: a <div> defaults to block", "doc": "upgrade.md#4-replace-react-native-primitives-with-html-css-and-ui" },
     "Text": { "one": "Semantic HTML (p, span)", "doc": "upgrade.md#4-replace-react-native-primitives-with-html-css-and-ui" },
     "Pressable": { "one": "Semantic HTML (button, a)", "doc": "upgrade.md#4-replace-react-native-primitives-with-html-css-and-ui" },
-    "StyleSheet": { "one": "CamelCase style (One.CSSProperties), style() atomic classes, CSS custom properties, light-dark()", "doc": "upgrade.md#4-replace-react-native-primitives-with-html-css-and-ui" },
+    "StyleSheet": { "one": "style prop (One.CSSProperties), style(), CSS variables", "note": "Also light-dark() and style() atomic classes", "doc": "upgrade.md#4-replace-react-native-primitives-with-html-css-and-ui" },
+    "TextInput": { "one": "<input>, or UI.TextInput on iOS and web", "note": "UI.TextInput has no Android, macOS or Linux version; use UI.Input on Android", "doc": "native/text-input.md" },
     "FlatList": { "one": "UI.VirtualList", "doc": "upgrade.md#4-replace-react-native-primitives-with-html-css-and-ui" }
   },
   "env": {

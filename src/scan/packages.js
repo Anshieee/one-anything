@@ -23,49 +23,60 @@ function lookup(map, name) {
 }
 
 // Evidence that a package ships native code: its installed folder first, its name otherwise.
+// Returns { evidence, sure } or null.
 function nativeEvidence(root, name) {
   const dir = join(root, 'node_modules', name)
   if (existsSync(join(dir, 'package.json'))) {
     for (const marker of ['ios', 'android', 'expo-module.config.json']) {
-      if (existsSync(join(dir, marker))) return `node_modules/${name}/${marker} exists`
+      if (existsSync(join(dir, marker))) return { evidence: `node_modules/${name}/${marker} exists`, sure: true }
     }
     try {
       const pod = readdirSync(dir).find((f) => f.endsWith('.podspec'))
-      if (pod) return `node_modules/${name}/${pod} exists`
+      if (pod) return { evidence: `node_modules/${name}/${pod} exists`, sure: true }
     } catch { /* unreadable */ }
     return null
   }
-  return NATIVE_NAME.test(name) ? 'name is a React Native or Expo module (not installed, so not checked)' : null
+  return NATIVE_NAME.test(name) ? { evidence: 'may have native code (not installed, judged by name)', sure: false } : null
 }
 
 const byName = (a, b) => b.files - a.files || (a.name < b.name ? -1 : 1)
 
 /**
- * Sort packages imported by the app. `perFile` is Map<file, { imports }>.
- * Returns { builtIn, reactNativeMode, replace, notCovered, typesOnly, unused }.
+ * Sort packages imported by the app. `perFile` is Map<file, { imports }>; `isTooling(file)`
+ * marks config, tooling and test files. Returns { builtIn, reactNativeMode, replace,
+ * maybeNative, notCovered, typesOnly, tooling, unused }.
  */
-export function classifyPackages(root, pkg, perFile, isLocal, map) {
-  const used = new Map() // name -> { files: Set, values: Set }
+export function classifyPackages(root, pkg, perFile, isLocal, map, isTooling = () => false) {
+  const used = new Map() // name -> { app: Set, appValues: Set, tool: Set }
   for (const [file, { imports }] of perFile) {
+    const tool = isTooling(file)
     for (const imp of imports) {
       const name = packageName(imp.spec, isLocal)
       if (!name) continue
-      if (!used.has(name)) used.set(name, { files: new Set(), values: new Set() })
+      if (!used.has(name)) used.set(name, { app: new Set(), appValues: new Set(), tool: new Set() })
       const u = used.get(name)
-      u.files.add(file)
-      if (!imp.typeOnly) u.values.add(file)
+      if (tool) u.tool.add(file)
+      else {
+        u.app.add(file)
+        if (!imp.typeOnly) u.appValues.add(file)
+      }
     }
   }
-  const out = { builtIn: [], reactNativeMode: [], replace: [], notCovered: [], typesOnly: [], unused: [] }
+  const out = { builtIn: [], reactNativeMode: [], replace: [], maybeNative: [], notCovered: [], typesOnly: [], tooling: [], unused: [] }
   for (const [name, u] of used) {
-    if (u.values.size === 0) { out.typesOnly.push({ name, files: u.files.size }); continue }
-    const row = { name, files: u.values.size }
+    if (u.appValues.size === 0) {
+      if (u.app.size) out.typesOnly.push({ name, files: u.app.size })
+      else out.tooling.push({ name, files: u.tool.size })
+      continue
+    }
+    const row = { name, files: u.appValues.size }
     const entry = lookup(map, name)
     if (entry?.status === 'built-in') out.builtIn.push({ ...row, ...entry })
     else if (entry?.status === 'react-native-mode') out.reactNativeMode.push({ ...row, ...entry })
     else {
-      const evidence = nativeEvidence(root, name)
-      if (evidence) out.replace.push({ ...row, evidence, one: map.nativeCode.text, doc: map.nativeCode.doc })
+      const native = nativeEvidence(root, name)
+      if (native?.sure) out.replace.push({ ...row, evidence: native.evidence, one: map.nativeCode.text, doc: map.nativeCode.doc })
+      else if (native) out.maybeNative.push({ ...row, evidence: native.evidence, doc: map.nativeCode.doc })
       else out.notCovered.push(row)
     }
   }
@@ -77,6 +88,11 @@ export function classifyPackages(root, pkg, perFile, isLocal, map) {
   return out
 }
 
+// TypeScript types imported from 'react-native' without `type` (StyleProp, ViewStyle, PressableProps ...).
+const RN_TYPES = new Set(['StyleProp', 'ScaledSize', 'ListRenderItem', 'ListRenderItemInfo', 'Insets', 'HostComponent', 'NativeMethods', 'EmitterSubscription', 'ImageURISource', 'ImageRequireSource', 'LayoutRectangle', 'ViewToken', 'SectionListData', 'AccessibilityState', 'AppStateStatus'])
+const RN_TYPE_SUFFIX = /^[A-Z]\w*(Props|Style|Event|Type|TypeOptions|Name|Status|ColorValue|DimensionValue|Role|Options)$/  // not State: AppState is an API
+export const isTypeName = (n) => RN_TYPES.has(n) || RN_TYPE_SUFFIX.test(n)
+
 /** React Native components and APIs imported from 'react-native', with file counts. */
 export function primitives(perFile, map) {
   const counts = new Map()
@@ -84,6 +100,7 @@ export function primitives(perFile, map) {
     for (const imp of imports) {
       if (imp.spec !== 'react-native' || imp.typeOnly) continue
       for (const n of imp.names) {
+        if (isTypeName(n)) continue
         const name = n === '*' ? 'react-native (namespace import)' : n === 'default' ? 'react-native (default import)' : n
         if (!counts.has(name)) counts.set(name, new Set())
         counts.get(name).add(file)

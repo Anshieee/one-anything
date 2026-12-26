@@ -27,6 +27,8 @@ test('detects each kind of source and says why', () => {
     'vite-spa': 'react-router',
     'one-v2': 'one-v2',
     'one-v3': 'one-v3',
+    'one-nopkg': 'one-v3',
+    cra: 'react-client',
     unknown: 'unknown',
   }
   for (const [dir, kind] of Object.entries(cases)) {
@@ -52,10 +54,11 @@ test('Expo Router routes map to One files, URLs and roles', () => {
 
 test('Expo packages are sorted by what One has for them; aliases are not packages', () => {
   const { packages: p, primitives, env } = scan(fixture('expo-router'))
-  assert.deepEqual(names(p.builtIn).sort(), ['expo-clipboard', 'expo-router'])
+  assert.deepEqual(names(p.builtIn).sort(), ['expo-clipboard', 'expo-router', 'react-native-web'])
   assert.equal(p.builtIn.find((x) => x.name === 'expo-clipboard').one, 'One.Clipboard')
   assert.deepEqual(names(p.reactNativeMode), ['react-native'])
-  assert.deepEqual(names(p.replace), ['react-native-svg'])
+  assert.deepEqual(p.replace, [])
+  assert.deepEqual(p.maybeNative.map((x) => [x.name, x.evidence]), [['react-native-svg', 'may have native code (not installed, judged by name)']])
   assert.deepEqual(names(p.notCovered), ['date-fns'])
   assert.deepEqual(names(p.typesOnly), ['some-types-only-pkg'])
   assert.ok(p.unused.includes('lodash'))
@@ -105,7 +108,8 @@ test('One v2, One v3, bare React Native and a Vite SPA', () => {
   assert.equal(route(v3, 'routes/notes/[id]+ssr.tsx').url, '/notes/[id]')
   const rn = scan(fixture('bare-rn'))
   assert.deepEqual(names(rn.packages.reactNativeMode).sort(), ['@react-navigation/native', 'react-native'])
-  assert.deepEqual(rn.primitives.map((x) => [x.name, x.one === null]), [['FlatList', false], ['TextInput', true]])
+  // Type names imported without `type` (StyleProp, ViewStyle, *Props ...) are not primitives.
+  assert.deepEqual(rn.primitives.map((x) => [x.name, x.one === null]), [['AppState', true], ['FlatList', false], ['TextInput', true]])
   const spa = scan(fixture('vite-spa'))
   assert.equal(spa.routes.list.length, 0)
   assert.match(spa.routes.note, /declared in code/)
@@ -143,7 +147,7 @@ test('human output exits 0 and ends with one next step; --json prints the full o
   assert.equal(json.code, 0)
   const r = JSON.parse(json.out)
   for (const key of ['one', 'dir', 'source', 'files', 'routes', 'packages', 'primitives', 'env', 'needsPerson']) assert.ok(key in r, key)
-  for (const key of ['builtIn', 'reactNativeMode', 'replace', 'notCovered', 'typesOnly', 'unused']) assert.ok(Array.isArray(r.packages[key]), key)
+  for (const key of ['builtIn', 'reactNativeMode', 'replace', 'maybeNative', 'notCovered', 'typesOnly', 'tooling', 'unused']) assert.ok(Array.isArray(r.packages[key]), key)
   assert.equal(r.one.commit, '27c0c105796ddb8478ad83d091d3a5e09b71be31')
 })
 
