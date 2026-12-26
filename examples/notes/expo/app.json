@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Notes",
+    "slug": "notes",
+    "scheme": "notes",
+    "web": { "bundler": "metro", "output": "static" },
+    "plugins": ["expo-router"]
+  }
+}

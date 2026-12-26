@@ -1,0 +1,57 @@
+import { Head, Link } from 'one'
+import { useState } from 'react'
+import { useNotes } from '../lib/notes'
+import { button, link, page, text as plain, title } from '../lib/styles'
+
+const row = { display: 'flex', alignItems: 'center', gap: 12, width: '100%' } satisfies One.CSSProperties
+
+export default function Home() {
+  const { notes, save } = useNotes()
+  const [text, setText] = useState('')
+
+  function add() {
+    if (!notes || !text.trim()) return
+    save([...notes, { id: String(notes.length + 1), text: text.trim(), done: false }])
+    setText('')
+  }
+
+  const left = notes?.filter((note) => !note.done).length ?? 0
+  return (
+    <main style={page}>
+      <Head>
+        <title>Notes</title>
+        <meta name="description" content="A short list of things to do." />
+      </Head>
+      <h1 style={title}>Notes</h1>
+      {notes && <p style={{ ...plain, color: '#5c6570' }}>{left === 1 ? '1 thing left' : `${left} things left`}</p>}
+      {notes?.map((note) => (
+        <div key={note.id} style={row}>
+          <input
+            type="checkbox"
+            aria-label={`Done: ${note.text}`}
+            checked={note.done}
+            onChange={() => save(notes.map((other) => (other.id === note.id ? { ...other, done: !other.done } : other)))}
+            style={{ width: 24, height: 24, margin: 0 }}
+          />
+          <Link href={`/note/${note.id}`} style={link}>{note.text}</Link>
+        </div>
+      ))}
+      <form
+        style={row}
+        onSubmit={(event) => {
+          event.preventDefault()
+          add()
+        }}
+      >
+        <input
+          aria-label="New note"
+          value={text}
+          onChange={(event) => setText(event.currentTarget.value)}
+          style={{ flex: 1, minWidth: 0, border: '1px solid #8a94a0', borderRadius: 8, padding: 10, fontSize: 17 }}
+        />
+        <button type="submit" disabled={!text.trim()} style={button}>Add</button>
+      </form>
+      <Link href="/about" style={link}>About</Link>
+    </main>
+  )
+}
