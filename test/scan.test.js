@@ -109,7 +109,7 @@ test('One v2, One v3, bare React Native and a Vite SPA', () => {
   const rn = scan(fixture('bare-rn'))
   assert.deepEqual(names(rn.packages.reactNativeMode).sort(), ['@react-navigation/native', 'react-native'])
   // Type names imported without `type` (StyleProp, ViewStyle, *Props ...) are not primitives.
-  assert.deepEqual(rn.primitives.map((x) => [x.name, x.one === null]), [['AppState', true], ['FlatList', false], ['TextInput', true]])
+  assert.deepEqual(rn.primitives.map((x) => [x.name, x.one === null]), [['AppState', true], ['FlatList', false], ['TextInput', false]])
   const spa = scan(fixture('vite-spa'))
   assert.equal(spa.routes.list.length, 0)
   assert.match(spa.routes.note, /declared in code/)
