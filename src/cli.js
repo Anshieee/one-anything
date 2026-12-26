@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 const COMMANDS = {
   scan: ['Read an app and list what One has for each route, package and component', () => import('./scan/index.js')],
@@ -36,6 +36,11 @@ export async function main(argv, io = { out: (s) => process.stdout.write(s), err
     // node:util parseArgs reports a wrong flag as a TypeError with one of these codes.
     if (error instanceof UsageError || String(error?.code).startsWith('ERR_PARSE_ARGS')) {
       io.err(`${error.message}\n`)
+      return 2
+    }
+    // Until every command has landed: say so instead of printing a stack.
+    if (error?.code === 'ERR_MODULE_NOT_FOUND' && !existsSync(new URL(name === 'scan' ? './scan/index.js' : `./${name}.js`, import.meta.url))) {
+      io.err(`"${name}" is not finished yet. Follow https://github.com/fatihuzuntas/one-anything/issues\n`)
       return 2
     }
     throw error

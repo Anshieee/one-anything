@@ -1,0 +1,11 @@
+name: Package or route mapping
+description: scan is wrong about, or does not know, a package, component or route convention
+body:
+  - type: input
+    attributes: { label: Package, component or file name }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Page in One's docs that covers it, placeholder: "https://onestack.dev/docs/..." }
+  - type: textarea
+    attributes: { label: What scan says and what it should say }
+    validations: { required: true }

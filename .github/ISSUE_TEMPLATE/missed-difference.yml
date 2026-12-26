@@ -1,0 +1,12 @@
+name: Missed or false difference
+description: check passed a wrong port, or failed a right one
+body:
+  - type: textarea
+    attributes: { label: What differs between the original and the port, description: "Or what was reported although both are the same." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Smallest page or component that shows it }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Versions, description: "one-anything, One, Node, Chrome, operating system" }
+    validations: { required: true }
