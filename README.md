@@ -65,6 +65,16 @@ add with the keyboard › 3. press Enter (390x844 light)
 
 It compares status codes, redirects, titles, visible text, headings, links, controls with their names and states, focus, errors, failed requests and sideways scrolling. The original is played twice, and what differs between those two runs is not held against the port. A difference you want can be accepted in the config, with a reason that the report shows. [How it works](docs/how-it-works.md)
 
+## Let a coding agent do it
+
+An agent can write the port and hold itself to the original. `setup` registers an MCP server (`scan`, `record`, `check`, `differences`) and a skill for Claude Code and Cursor, and prints the lines for Codex. Without `--write` it only lists what it would change.
+
+```sh
+node one-anything/bin/one-anything.js setup -C path/to/project --write
+```
+
+The agent has no tool to edit the recording or to accept a difference: that stays your decision. [Agent guide](docs/agents.md)
+
 ## Scan an app
 
 Before you port, see what is ahead. `scan` reads the app without running any of its code.
@@ -93,7 +103,7 @@ Every mapping comes from One's own docs at one commit. Where they say nothing, `
 - **A pass says what it did not cover.** Routes and steps that were never played can still differ.
 - **Local.** No account, no telemetry, no dependencies.
 
-Next: [native builds](https://github.com/fatihuzuntas/one-anything/issues/6), [an MCP server for coding agents](https://github.com/fatihuzuntas/one-anything/issues/4) and [pages behind a login](https://github.com/fatihuzuntas/one-anything/issues/7).
+Next: [native builds](https://github.com/fatihuzuntas/one-anything/issues/6) and [pages behind a login](https://github.com/fatihuzuntas/one-anything/issues/7).
 
 ## License
 

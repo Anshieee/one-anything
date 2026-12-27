@@ -5,6 +5,8 @@ const COMMANDS = {
   record: ['Play the original in headless Chrome and keep what it shows', () => import('./record.js')],
   check: ['Play the port the same way and compare it with the recording', () => import('./check.js')],
   report: ['Write the last check as one HTML file', () => import('./report.js')],
+  mcp: ['Run an MCP server on stdio, so a coding agent can scan, record and check', () => import('./mcp.js')],
+  setup: ['Register the MCP server and skill for Claude Code, Cursor and Codex', () => import('./setup.js')],
 }
 
 /** A mistake in how the tool was called or set up. Printed without a stack; exits 2. */
