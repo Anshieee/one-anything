@@ -5,6 +5,7 @@ import { capture, clean, isPassword, prepare, settle, targets } from './capture.
 
 const CLICKS = { hover: 0, click: 1, 'double-click': 2 }
 const TYPEABLE = ['textbox', 'searchbox', 'combobox', 'spinbutton']
+const SELECTABLE = ['combobox', 'listbox']
 const KEYS = {
   Enter: [13, 'Enter', '\r'], Tab: [9, 'Tab'], Escape: [27, 'Escape'], Backspace: [8, 'Backspace'], Delete: [46, 'Delete'],
   Space: [32, 'Space', ' ', ' '], ArrowUp: [38, 'ArrowUp'], ArrowDown: [40, 'ArrowDown'], ArrowLeft: [37, 'ArrowLeft'],
@@ -26,12 +27,18 @@ export function plan(config, only) {
 
 async function find(page, target, kind) {
   const nodes = await targets(page, target.role)
-  const fits = (n) => (target.role ? n.role === target.role : kind !== 'type' || TYPEABLE.includes(n.role))
+  const fits = (n) => {
+    if (target.role) return n.role === target.role
+    if (kind === 'type') return TYPEABLE.includes(n.role)
+    if (kind === 'select') return SELECTABLE.includes(n.role)
+    return true
+  }
   let hits = nodes.filter((n) => fits(n) && n.name === target.name)
   if (!hits.length) hits = nodes.filter((n) => fits(n) && n.name.toLowerCase() === target.name.toLowerCase())
   if (hits.length === 1 && hits[0].id) return hits[0].id
   const names = [...new Set(nodes.filter(fits).map((n) => `${n.role} "${n.name}"`))].slice(0, 30)
-  const what = `${target.role ?? (kind === 'type' ? 'field' : 'control')} named "${target.name}"`
+  const kindName = kind === 'type' ? 'field' : kind === 'select' ? 'select' : 'control'
+  const what = `${target.role ?? kindName} named "${target.name}"`
   throw new Error(`${hits.length ? 'More than one' : 'No'} ${what}. On screen: ${names.join(', ') || 'none'}`)
 }
 
@@ -101,6 +108,39 @@ async function act(page, t, step, base, job) {
     const base = { windowsVirtualKeyCode: code, key: key ?? (name || step.key), code: name }
     await page.send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', text, ...base })
     await page.send('Input.dispatchKeyEvent', { type: 'keyUp', ...base })
+  } else if (step.kind === 'select') {
+    const backendNodeId = await find(page, step.target, 'select')
+    await page.send('DOM.scrollIntoViewIfNeeded', { backendNodeId })
+    const { object } = await page.send('DOM.resolveNode', { backendNodeId })
+    try {
+      const r = await page.send('Runtime.callFunctionOn', {
+        objectId: object.objectId,
+        functionDeclaration: `function(name) {
+          const el = this.nodeType === 1 ? this : this.parentElement
+          if (!el || el.tagName !== 'SELECT') return { ok: false, reason: 'not a <select>' }
+          const opts = [...el.options]
+          const hit = opts.find((o) => (o.label || o.text).trim() === name)
+            ?? opts.find((o) => (o.label || o.text).trim().toLowerCase() === name.toLowerCase())
+            ?? opts.find((o) => o.value === name)
+          if (!hit) return { ok: false, options: opts.map((o) => (o.label || o.text).trim()) }
+          el.value = hit.value
+          el.dispatchEvent(new Event('input', { bubbles: true }))
+          el.dispatchEvent(new Event('change', { bubbles: true }))
+          return { ok: true }
+        }`,
+        arguments: [{ value: step.option }],
+        returnByValue: true,
+      })
+      const out = r.result?.value
+      if (!out?.ok) {
+        const opts = out?.options?.length ? ` Options: ${out.options.join(', ')}` : ''
+        throw new Error(out?.reason === 'not a <select>'
+          ? `"${step.target.name}" is not a <select>".`
+          : `No option named "${step.option}" in "${step.target.name}".${opts}`)
+      }
+    } finally {
+      await page.send('Runtime.releaseObject', { objectId: object.objectId }).catch(() => {})
+    }
   } else if (step.kind === 'wait') {
     await sleep(step.ms)
   }
