@@ -11,23 +11,65 @@
 
 [One](https://github.com/onejs/one) runs one React codebase on the web, iOS, macOS, Android and Linux from a single binary. Moving an Expo, Next.js or Vite app to it means replacing the router, the components and most native packages. You, or a coding agent, can write that port. The hard question comes after: **does it still do what the original did?**
 
-one-anything is a CLI for that question. It does not translate code.
+one-anything plays both apps the same way in headless Chrome and shows every place they differ. It does not translate code.
 
-| Command | What it is for | State |
-| --- | --- | --- |
-| `scan` | Read an app, without running it, and list what One has for each route, package and component | **works** |
-| `record` | Play the original in headless Chrome and keep its words, links, controls, status codes and errors | in progress |
-| `check` | Play the port the same way and exit 1 on any difference | in progress |
-| `report` | Show both side by side in one HTML file | in progress |
+![The report: the original and the port side by side. After clicking Active, the port still lists a finished todo.](docs/assets/report.png)
 
-**This is day one.** The commands land one at a time, and this table changes when one works. Watch the repository or pick up an [open issue](https://github.com/fatihuzuntas/one-anything/issues).
+<p align="center"><sub>TodoMVC's React app and its port to One, with a fault planted in the port: it ignores the filter in the address.</sub></p>
 
-## Scan an app
+## What it found so far
 
-Not on npm yet, so run it from a clone. It needs Node 22.13 or later and nothing else.
+| Original | Port | Screens compared | Result |
+| --- | --- | ---: | --- |
+| [TodoMVC React](https://github.com/tastejs/todomvc/tree/master/examples/react), written by the TodoMVC team | [examples/todomvc](examples/todomvc) | 138 | all the same, one accepted difference: a request for a missing file |
+| Notes, an Expo Router app of ours | [examples/notes](examples/notes) | 54 | all the same, after fixing what it found |
+
+- **It found real mistakes.** The first Notes port kept the cursor in the field after Enter, where React Native's `TextInput` leaves it. We had not noticed.
+- **Planted mistakes.** We put 12 faults in the TodoMVC port, one at a time. The first run caught 10. One got through because no flow finished only some of the todos first; with that flow added it is caught. The other marks the wrong filter as selected, which only changes how it looks, and **looks are not compared**.
+
+Measured on 2026-12-27 with One 3.26.3 on an Apple silicon Mac. A pass covers the routes and steps you list and the web build, nothing else: [what a pass does not show](docs/how-it-works.md#what-a-pass-does-not-show).
+
+## Check a port
+
+Not on npm yet, so run it from a clone. It needs Node 22.13 or later and Chrome, Chromium or Edge. There is nothing to install.
 
 ```sh
 git clone https://github.com/fatihuzuntas/one-anything
+```
+
+Serve the original and the port, and write down what to do in `one-anything.json`. Targets are the names people see, so one step works in both apps:
+
+```json
+{
+  "original": "http://localhost:3000",
+  "port": "http://localhost:3001",
+  "routes": ["/", "/about", "/missing"],
+  "flows": {
+    "add a note": ["open /", "type New note = Buy milk", "click Add", "click link \"Buy milk\""]
+  }
+}
+```
+
+```sh
+node one-anything/bin/one-anything.js record   # play the original
+node one-anything/bin/one-anything.js check    # play the port and compare; exits 1 on a difference
+node one-anything/bin/one-anything.js report   # one HTML file with everything
+```
+
+```text
+add with the keyboard › 3. press Enter (390x844 light)
+  focus: "" → "textbox \"New note\""
+
+38 screens the same, 6 different, 0 accepted, 0 not judged.
+```
+
+It compares status codes, redirects, titles, visible text, headings, links, controls with their names and states, focus, errors, failed requests and sideways scrolling. The original is played twice, and what differs between those two runs is not held against the port. A difference you want can be accepted in the config, with a reason that the report shows. [How it works](docs/how-it-works.md)
+
+## Scan an app
+
+Before you port, see what is ahead. `scan` reads the app without running any of its code.
+
+```sh
 node one-anything/bin/one-anything.js scan path/to/your/app
 ```
 
@@ -44,21 +86,14 @@ Routes: 16 from app/
 
 Every mapping comes from One's own docs at one commit. Where they say nothing, `scan` says "not covered in One's docs" and does not guess. [What it reads and what it cannot see](docs/scan.md)
 
-## The first example
-
-[examples/notes](examples/notes) is a small notes app written twice: with Expo Router and React Native components, and with One's routes and plain HTML. Both build today, and One's own `one check` reports 0 errors for the port (One 3.26.3). It is what the commands above are developed against.
-
-```sh
-cd examples/notes/expo && npm install && npm run build   # the original
-cd examples/notes/one && one build && one serve          # the port; needs the One CLI
-```
-
 ## Principles
 
 - **The original decides.** Its behaviour is recorded first, and the port is held to that.
 - **Not a pixel diff.** A port may look different. Words, links, controls, navigation and errors may not change without you saying so.
 - **A pass says what it did not cover.** Routes and steps that were never played can still differ.
 - **Local.** No account, no telemetry, no dependencies.
+
+Next: [native builds](https://github.com/fatihuzuntas/one-anything/issues/6), [an MCP server for coding agents](https://github.com/fatihuzuntas/one-anything/issues/4) and [pages behind a login](https://github.com/fatihuzuntas/one-anything/issues/7).
 
 ## License
 
