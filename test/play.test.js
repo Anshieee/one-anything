@@ -99,4 +99,11 @@ describe('record and check in headless Chrome', { skip, concurrency: true }, () 
     r = await h.call(dir, 'check')
     assert.equal(r.code, 0, r.out)
   })
+
+  test('select names the options when the one asked for is missing', async () => {
+    const dir = h.folder({ ...BASE, original: original.url, port: honest.url, routes: [], flows: { pick: ['open /states', 'select Size = XL'] } })
+    const r = await h.call(dir, 'record')
+    assert.equal(r.code, 2)
+    assert.match(r.out, /"Size" has no option "XL"\. Options: S, M, L/)
+  })
 })

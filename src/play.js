@@ -85,6 +85,23 @@ async function pointAt(page, backendNodeId, name) {
   return at
 }
 
+// Runs in the page on a <select>. Picks the option as a person would; returns '' or why that is not possible.
+function choose(name) {
+  if (this.tagName !== 'SELECT') return 'is not a <select>. Use click steps for a list the app draws itself'
+  if (this.matches(':disabled')) return 'is disabled'
+  const label = (o) => (o.label || o.text).trim()
+  const options = [...this.options]
+  const hit = options.find((o) => label(o) === name) ?? options.find((o) => label(o).toLowerCase() === name.toLowerCase()) ?? options.find((o) => o.value === name)
+  if (!hit) return `has no option "${name}". Options: ${options.map(label).join(', ') || 'none'}`
+  if (hit.matches(':disabled')) return `has the option "${name}", but it is disabled`
+  this.focus()
+  if (hit.selected && this.selectedOptions.length === 1) return ''
+  for (const o of options) o.selected = o === hit
+  this.dispatchEvent(new Event('input', { bubbles: true }))
+  this.dispatchEvent(new Event('change', { bubbles: true }))
+  return ''
+}
+
 async function act(page, t, step, base, job) {
   if (step.kind === 'open') {
     t.loaded = false
@@ -109,38 +126,12 @@ async function act(page, t, step, base, job) {
     await page.send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', text, ...base })
     await page.send('Input.dispatchKeyEvent', { type: 'keyUp', ...base })
   } else if (step.kind === 'select') {
+    const name = step.target.name
     const backendNodeId = await find(page, step.target, 'select')
-    await page.send('DOM.scrollIntoViewIfNeeded', { backendNodeId })
+    await pointAt(page, backendNodeId, name) // the list opens in the browser's own window, so only check that it can be reached
     const { object } = await page.send('DOM.resolveNode', { backendNodeId })
-    try {
-      const r = await page.send('Runtime.callFunctionOn', {
-        objectId: object.objectId,
-        functionDeclaration: `function(name) {
-          const el = this.nodeType === 1 ? this : this.parentElement
-          if (!el || el.tagName !== 'SELECT') return { ok: false, reason: 'not a <select>' }
-          const opts = [...el.options]
-          const hit = opts.find((o) => (o.label || o.text).trim() === name)
-            ?? opts.find((o) => (o.label || o.text).trim().toLowerCase() === name.toLowerCase())
-            ?? opts.find((o) => o.value === name)
-          if (!hit) return { ok: false, options: opts.map((o) => (o.label || o.text).trim()) }
-          el.value = hit.value
-          el.dispatchEvent(new Event('input', { bubbles: true }))
-          el.dispatchEvent(new Event('change', { bubbles: true }))
-          return { ok: true }
-        }`,
-        arguments: [{ value: step.option }],
-        returnByValue: true,
-      })
-      const out = r.result?.value
-      if (!out?.ok) {
-        const opts = out?.options?.length ? ` Options: ${out.options.join(', ')}` : ''
-        throw new Error(out?.reason === 'not a <select>'
-          ? `"${step.target.name}" is not a <select>".`
-          : `No option named "${step.option}" in "${step.target.name}".${opts}`)
-      }
-    } finally {
-      await page.send('Runtime.releaseObject', { objectId: object.objectId }).catch(() => {})
-    }
+    const { result } = await page.send('Runtime.callFunctionOn', { objectId: object.objectId, functionDeclaration: choose.toString(), arguments: [{ value: step.option }], returnByValue: true })
+    if (result.value) throw new Error(`"${name}" ${result.value}`)
   } else if (step.kind === 'wait') {
     await sleep(step.ms)
   }
