@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { compare, diffLists, notJudged, unusedAccepts } from '../src/compare.js'
+
+const screen = (capture, where = '/') => ({ where, viewport: '390x844', scheme: 'light', capture: { status: '200', path: where, title: 'T', ...capture } })
+
+test('one missing line is one difference, not everything after it', () => {
+  const a = ['a', 'b', 'c', 'd', 'e']
+  assert.deepEqual(diffLists(a, ['a', 'c', 'd', 'e']), [['b', null]])
+  assert.deepEqual(diffLists(a, ['a', 'b', 'x', 'c', 'd', 'e']), [[null, 'x']])
+  assert.deepEqual(diffLists(a, ['a', 'b', 'C', 'd', 'e']), [['c', 'C']])
+  assert.deepEqual(diffLists(a, a), [])
+})
+
+test('swapped lines are caught', () => {
+  assert.equal(diffLists(['a', 'b', 'c'], ['b', 'a', 'c']).length, 2)
+})
+
+test('the same screens give no differences', () => {
+  const s = screen({ text: ['Hello'], links: ['"Home" → /'] })
+  assert.deepEqual(compare([s], [structuredClone(s)]), [])
+})
+
+test('single fields and list fields are reported with where, viewport, scheme, what, was, now', () => {
+  const diffs = compare([screen({ text: ['a', 'b'] })], [screen({ title: 'U', text: ['a'] })])
+  assert.deepEqual(diffs, [
+    { where: '/', viewport: '390x844', scheme: 'light', what: 'text', was: 'b', now: null },
+    { where: '/', viewport: '390x844', scheme: 'light', what: 'title', was: 'T', now: 'U' },
+  ])
+})
+
+test('a screen the port never reached is a difference', () => {
+  const diffs = compare([screen({}), screen({}, '/about')], [screen({})])
+  assert.deepEqual(diffs.map((d) => [d.where, d.what]), [['/about', 'screen']])
+})
+
+test('accept must match was and now exactly; unused entries are found', () => {
+  const diffs = compare([screen({})], [screen({ title: 'U' })], {
+    accept: [
+      { where: '/', what: 'title', was: 'T', now: 'U', why: 'renamed' },
+      { where: '/', what: 'title', was: 'T', now: 'u', why: 'case differs, must not match' },
+    ],
+  })
+  assert.equal(diffs.length, 1)
+  assert.equal(diffs[0].accepted, 'renamed')
+  const unused = unusedAccepts(diffs, [{ where: '/', what: 'title', was: 'T', now: 'U', why: 'x' }, { where: '/x', what: 'title', was: 'a', now: 'b', why: 'y' }])
+  assert.deepEqual(unused.map((e) => e.where), ['/x'])
+})
+
+test('unstable fields are not judged, other fields still are', () => {
+  const unstable = [{ where: '/', viewport: '390x844', scheme: 'light', what: 'text' }]
+  const diffs = compare([screen({ text: ['Served 1 times'] })], [screen({ text: ['Served 9 times'], title: 'U' })], { unstable })
+  assert.deepEqual(diffs.map((d) => d.what), ['title'])
+  assert.equal(notJudged([screen({})], unstable).length, 1)
+  assert.equal(notJudged([screen({}, '/other')], unstable).length, 0)
+})
+
+test('an accept entry for every screen still has to match what changed', () => {
+  const screen = (where, title) => ({ where, viewport: '390x844', scheme: 'light', capture: { title } })
+  const accept = [{ where: '*', what: 'title', was: 'A', now: 'B', why: 'renamed' }]
+  const found = compare([screen('/', 'A'), screen('/x', 'A'), screen('/y', 'A')], [screen('/', 'B'), screen('/x', 'B'), screen('/y', 'C')], { accept })
+  assert.deepEqual(found.map((d) => d.accepted ?? null), ['renamed', 'renamed', null])
+})
