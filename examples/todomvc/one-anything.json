@@ -1,0 +1,108 @@
+{
+  "original": "http://localhost:4381",
+  "port": "http://localhost:4380",
+  "routes": [
+    "/",
+    "/#/active",
+    "/#/completed"
+  ],
+  "flows": {
+    "add two todos": [
+      "open /",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "type New Todo Input =   Call the bank  ",
+      "press Enter"
+    ],
+    "ignore an empty todo": [
+      "open /",
+      "type New Todo Input =    ",
+      "press Enter"
+    ],
+    "type without clicking first": [
+      "open /",
+      "press a",
+      "press Enter"
+    ],
+    "finish one and filter": [
+      "open /",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "press Tab",
+      "press Tab",
+      "press Space",
+      "click Active",
+      "click Completed",
+      "click All"
+    ],
+    "finish all, undo, clear": [
+      "open /",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "type New Todo Input = Call the bank",
+      "press Enter",
+      "click \"❯ Toggle All Input\"",
+      "click \"❯ Toggle All Input\"",
+      "click \"❯ Toggle All Input\"",
+      "click \"Clear completed\""
+    ],
+    "finish all while filtered": [
+      "open /",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "click Active",
+      "click \"❯ Toggle All Input\"",
+      "click All"
+    ],
+    "start on a filter": [
+      "open /#/completed",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "click All"
+    ],
+    "delete with the keyboard": [
+      "open /",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "press Tab",
+      "press Tab",
+      "press Tab",
+      "press Enter"
+    ],
+    "edit a todo": [
+      "open /",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "double-click text \"Buy milk\"",
+      "type \"Edit todo\" = , 2 bottles",
+      "press Enter"
+    ],
+    "delete with the mouse": [
+      "open /",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "hover text \"Buy milk\"",
+      "click \"Delete todo\""
+    ],
+    "finish all when one is finished": [
+      "open /",
+      "type New Todo Input = Buy milk",
+      "press Enter",
+      "type New Todo Input = Call the bank",
+      "press Enter",
+      "press Tab",
+      "press Tab",
+      "press Space",
+      "click \"❯ Toggle All Input\""
+    ]
+  },
+  "accept": [
+    {
+      "where": "*",
+      "what": "requests",
+      "was": "404 /learn.json",
+      "now": null,
+      "why": "The original's base.js asks for a file that is not in its build. The port has no base.js."
+    }
+  ]
+}

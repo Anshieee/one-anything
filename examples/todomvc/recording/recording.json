@@ -1,0 +1,6258 @@
+{
+  "version": 1,
+  "original": "http://localhost:4381",
+  "clock": "2026-01-01T00:00:00Z",
+  "screens": [
+    {
+      "source": "/",
+      "where": "/",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0001.png"
+    },
+    {
+      "source": "/",
+      "where": "/",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0002.png"
+    },
+    {
+      "source": "/#/active",
+      "where": "/#/active",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/active",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0003.png"
+    },
+    {
+      "source": "/#/active",
+      "where": "/#/active",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/active",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0004.png"
+    },
+    {
+      "source": "/#/completed",
+      "where": "/#/completed",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0005.png"
+    },
+    {
+      "source": "/#/completed",
+      "where": "/#/completed",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0006.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0007.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0008.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0009.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 4. type New Todo Input =   Call the bank  ",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"  Call the bank  \"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0010.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 5. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0011.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0012.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0013.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0014.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 4. type New Todo Input =   Call the bank  ",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"  Call the bank  \"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0015.png"
+    },
+    {
+      "source": "add two todos",
+      "where": "add two todos › 5. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0016.png"
+    },
+    {
+      "source": "ignore an empty todo",
+      "where": "ignore an empty todo › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0017.png"
+    },
+    {
+      "source": "ignore an empty todo",
+      "where": "ignore an empty todo › 2. type New Todo Input =    ",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"   \""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0018.png"
+    },
+    {
+      "source": "ignore an empty todo",
+      "where": "ignore an empty todo › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"   \""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0019.png"
+    },
+    {
+      "source": "ignore an empty todo",
+      "where": "ignore an empty todo › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0020.png"
+    },
+    {
+      "source": "ignore an empty todo",
+      "where": "ignore an empty todo › 2. type New Todo Input =    ",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"   \""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0021.png"
+    },
+    {
+      "source": "ignore an empty todo",
+      "where": "ignore an empty todo › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"   \""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0022.png"
+    },
+    {
+      "source": "type without clicking first",
+      "where": "type without clicking first › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0023.png"
+    },
+    {
+      "source": "type without clicking first",
+      "where": "type without clicking first › 2. press a",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"a\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0024.png"
+    },
+    {
+      "source": "type without clicking first",
+      "where": "type without clicking first › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "a",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0025.png"
+    },
+    {
+      "source": "type without clicking first",
+      "where": "type without clicking first › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0026.png"
+    },
+    {
+      "source": "type without clicking first",
+      "where": "type without clicking first › 2. press a",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"a\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0027.png"
+    },
+    {
+      "source": "type without clicking first",
+      "where": "type without clicking first › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "a",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0028.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0029.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0030.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0031.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 4. press Tab",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0032.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 5. press Tab",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0033.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 6. press Space",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0034.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 7. click Active",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/active",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"Active\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0035.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 8. click Completed",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "button \"Delete todo\"",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"Completed\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0036.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 9. click All",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0037.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0038.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0039.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0040.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 4. press Tab",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0041.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 5. press Tab",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0042.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 6. press Space",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0043.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 7. click Active",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/active",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"Active\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0044.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 8. click Completed",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "button \"Delete todo\"",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"Completed\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0045.png"
+    },
+    {
+      "source": "finish one and filter",
+      "where": "finish one and filter › 9. click All",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0046.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0047.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0048.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0049.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 4. type New Todo Input = Call the bank",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Call the bank\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0050.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 5. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0051.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 6. click \"❯ Toggle All Input\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0052.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 7. click \"❯ Toggle All Input\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0053.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 8. click \"❯ Toggle All Input\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0054.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 9. click \"Clear completed\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0055.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0056.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0057.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0058.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 4. type New Todo Input = Call the bank",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Call the bank\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0059.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 5. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0060.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 6. click \"❯ Toggle All Input\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0061.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 7. click \"❯ Toggle All Input\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0062.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 8. click \"❯ Toggle All Input\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0063.png"
+    },
+    {
+      "source": "finish all, undo, clear",
+      "where": "finish all, undo, clear › 9. click \"Clear completed\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0064.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0065.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0066.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0067.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 4. click Active",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/active",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"Active\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0068.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 5. click \"❯ Toggle All Input\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/active",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0069.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 6. click All",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "button \"Delete todo\"",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0070.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0071.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0072.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0073.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 4. click Active",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/active",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"Active\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0074.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 5. click \"❯ Toggle All Input\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/active",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0075.png"
+    },
+    {
+      "source": "finish all while filtered",
+      "where": "finish all while filtered › 6. click All",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "button \"Delete todo\"",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0076.png"
+    },
+    {
+      "source": "start on a filter",
+      "where": "start on a filter › 1. open /#/completed",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0077.png"
+    },
+    {
+      "source": "start on a filter",
+      "where": "start on a filter › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0078.png"
+    },
+    {
+      "source": "start on a filter",
+      "where": "start on a filter › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0079.png"
+    },
+    {
+      "source": "start on a filter",
+      "where": "start on a filter › 4. click All",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "button \"Delete todo\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0080.png"
+    },
+    {
+      "source": "start on a filter",
+      "where": "start on a filter › 1. open /#/completed",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0081.png"
+    },
+    {
+      "source": "start on a filter",
+      "where": "start on a filter › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0082.png"
+    },
+    {
+      "source": "start on a filter",
+      "where": "start on a filter › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/completed",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0083.png"
+    },
+    {
+      "source": "start on a filter",
+      "where": "start on a filter › 4. click All",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "button \"Delete todo\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0084.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0085.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0086.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0087.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 4. press Tab",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0088.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 5. press Tab",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0089.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 6. press Tab",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0090.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 7. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0091.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0092.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0093.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0094.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 4. press Tab",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0095.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 5. press Tab",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0096.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 6. press Tab",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0097.png"
+    },
+    {
+      "source": "delete with the keyboard",
+      "where": "delete with the keyboard › 7. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/#/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "link \"All\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0098.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0099.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0100.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0101.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 4. double-click text \"Buy milk\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "textbox \"Edit todo\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"Edit todo\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0102.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 5. type \"Edit todo\" = , 2 bottles",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "textbox \"Edit todo\" = \"Buy milk, 2 bottles\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"Edit todo\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0103.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 6. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk, 2 bottles",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "button \"Delete todo\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0104.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0105.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0106.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0107.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 4. double-click text \"Buy milk\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "textbox \"Edit todo\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"Edit todo\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0108.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 5. type \"Edit todo\" = , 2 bottles",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "textbox \"Edit todo\" = \"Buy milk, 2 bottles\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"Edit todo\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0109.png"
+    },
+    {
+      "source": "edit a todo",
+      "where": "edit a todo › 6. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk, 2 bottles",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "button \"Delete todo\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0110.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0111.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0112.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0113.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 4. hover text \"Buy milk\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "button \"Delete todo\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0114.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 5. click \"Delete todo\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0115.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0116.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0117.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0118.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 4. hover text \"Buy milk\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "button \"Delete todo\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0119.png"
+    },
+    {
+      "source": "delete with the mouse",
+      "where": "delete with the mouse › 5. click \"Delete todo\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0120.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0121.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 2. type New Todo Input = Buy milk",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0122.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0123.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 4. type New Todo Input = Call the bank",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Call the bank\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0124.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 5. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0125.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 6. press Tab",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0126.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 7. press Tab",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0127.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 8. press Space",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" checked",
+          "checkbox \"\" not checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0128.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 9. click \"❯ Toggle All Input\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0129.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [
+          "404 /learn.json"
+        ],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0130.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 2. type New Todo Input = Buy milk",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Buy milk\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0131.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0132.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 4. type New Todo Input = Call the bank",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\" = \"Call the bank\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0133.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 5. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New Todo Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0134.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 6. press Tab",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0135.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 7. press Tab",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "2 items left!",
+          "AllActiveCompleted",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" not checked",
+          "checkbox \"\" not checked"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0136.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 8. press Space",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "1 item left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" not checked",
+          "checkbox \"\" checked",
+          "checkbox \"\" not checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0137.png"
+    },
+    {
+      "source": "finish all when one is finished",
+      "where": "finish all when one is finished › 9. click \"❯ Toggle All Input\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "TodoMVC: React",
+        "lang": "en",
+        "description": "A TodoMVC written in React.",
+        "canonical": "",
+        "text": [
+          "todos",
+          "Toggle All Input",
+          "Buy milk",
+          "Call the bank",
+          "0 items left!",
+          "AllActiveCompleted",
+          "Clear completed",
+          "Double-click to edit a todo",
+          "Created by the TodoMVC Team",
+          "Part of TodoMVC"
+        ],
+        "headings": [
+          "h1 \"todos\""
+        ],
+        "links": [
+          "\"All\" → /#/",
+          "\"Active\" → /#/active",
+          "\"Completed\" → /#/completed",
+          "\"TodoMVC\" → http://todomvc.com/"
+        ],
+        "controls": [
+          "textbox \"New Todo Input\"",
+          "checkbox \"❯ Toggle All Input\" checked",
+          "checkbox \"\" checked",
+          "checkbox \"\" checked",
+          "button \"Clear completed\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"❯ Toggle All Input\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0138.png"
+    }
+  ],
+  "unstable": []
+}

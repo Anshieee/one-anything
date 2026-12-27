@@ -1,0 +1,9 @@
+{
+  "name": "todomvc-one",
+  "private": true,
+  "dependencies": {
+    "classnames": "2.5.1",
+    "todomvc-app-css": "2.4.3",
+    "todomvc-common": "1.0.5"
+  }
+}
