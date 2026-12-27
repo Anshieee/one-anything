@@ -4,7 +4,7 @@
 /** Fields compared one value against one value. */
 export const SINGLE = ['status', 'path', 'step', 'title', 'lang', 'description', 'canonical', 'overflow', 'focus', 'settled']
 /** Fields compared as ordered lists, line by line. */
-export const LISTS = ['text', 'headings', 'links', 'controls', 'images', 'dialogs', 'errors', 'console', 'requests']
+export const LISTS = ['text', 'headings', 'links', 'controls', 'images', 'frames', 'dialogs', 'errors', 'console', 'requests']
 export const FIELDS = [...SINGLE.slice(0, 3), ...LISTS, ...SINGLE.slice(3)]
 
 export const screenKey = (s) => `${s.where}\n${s.viewport}\n${s.scheme}`
@@ -56,10 +56,26 @@ const matches = (entry, d) => (entry.where === '*' || entry.where === d.where) &
 /**
  * Compare two lists of captured screens. Returns every difference as
  * {where, viewport, scheme, what, was, now}; an accepted one also has `accepted` (the reason).
- * Fields listed in `unstable` ({where, viewport, scheme, what}) are not judged.
+ * An `unstable` entry ({where, viewport, scheme, what}) leaves that field unjudged. With `lines`
+ * (the lines of a list that showed in only one of the two recorded runs) it skips only the
+ * differences whose `was` is such a line, or whose `was` is null and `now` is such a line.
  */
 export function compare(original, port, { accept = [], unstable = [] } = {}) {
-  const skip = new Set(unstable.map((u) => `${screenKey(u)}\n${u.what}`))
+  const skip = new Set(unstable.filter((u) => !u.lines).map((u) => `${screenKey(u)}\n${u.what}`))
+  // Each unstable line skips one difference per time it was seen, so equal lines elsewhere stay judged.
+  const budget = new Map()
+  for (const u of unstable.filter((u) => u.lines)) {
+    const counts = new Map()
+    for (const line of u.lines) counts.set(line, (counts.get(line) ?? 0) + 1)
+    budget.set(`${screenKey(u)}\n${u.what}`, counts)
+  }
+  const shaky = (d) => {
+    const counts = budget.get(`${screenKey(d)}\n${d.what}`)
+    const line = d.was === null ? d.now : d.was
+    if (!counts?.get(line)) return false
+    counts.set(line, counts.get(line) - 1)
+    return true
+  }
   const ported = new Map(port.map((s) => [screenKey(s), s]))
   const out = []
   for (const a of original) {
@@ -74,7 +90,7 @@ export function compare(original, port, { accept = [], unstable = [] } = {}) {
       const x = a.capture?.[what]
       const y = b.capture?.[what]
       if (LISTS.includes(what)) {
-        for (const [was, now] of diffLists(x ?? [], y ?? [])) out.push({ ...at, what, was, now })
+        for (const [was, now] of diffLists(x ?? [], y ?? [])) if (!shaky({ ...at, what, was, now })) out.push({ ...at, what, was, now })
       } else if ((x ?? '') !== (y ?? '')) out.push({ ...at, what, was: x ?? '', now: y ?? '' })
     }
   }
@@ -87,6 +103,22 @@ export function compare(original, port, { accept = [], unstable = [] } = {}) {
 
 /** Accept entries that matched no difference. */
 export const unusedAccepts = (differences, accept) => accept.filter((e) => !differences.some((d) => matches(e, d)))
+
+/**
+ * What changed between two runs of the original: per list field the lines seen in only one run
+ * (a line seen twice is listed twice),
+ * per single field the field itself. These are not judged by check.
+ */
+export function unstableBetween(first, second) {
+  const out = new Map()
+  for (const d of compare(first, second)) {
+    const key = `${screenKey(d)}\n${d.what}`
+    const entry = out.get(key) ?? { where: d.where, viewport: d.viewport, scheme: d.scheme, what: d.what, ...(LISTS.includes(d.what) && { lines: [] }) }
+    if (entry.lines) for (const line of [d.was, d.now]) if (line !== null) entry.lines.push(line)
+    out.set(key, entry)
+  }
+  return [...out.values()]
+}
 
 /** Fields of these screens that were not judged because they were unstable on the original. */
 export function notJudged(screens, unstable) {

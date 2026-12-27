@@ -34,12 +34,14 @@ else goes to stderr.
 | --- | --- | --- |
 | `scan` | `dir` | the scan as text, and the full result as `structuredContent` |
 | `record` | `dir`, `url`, `only` | screens recorded and how many fields were unstable |
-| `check` | `dir`, `url`, `only` | `passed`, the summary, and which screens differ |
+| `check` | `dir`, `url`, `only` | `passed`, `only` when given, the summary, and which screens differ |
 | `differences` | `dir`, `route`, `what`, `offset`, `limit` | a page of differences from the last check |
 
 `dir` is an absolute path: the app for `scan`, the folder with `one-anything.json` for the rest.
 Arguments are checked strictly; an unknown one is an error that names the allowed ones.
 
+- A pass reads "The port behaves like the recording." only when everything was checked and judged;
+  with `only`, or with screens that had unstable lines, the text says what was left out.
 - A failed check is a normal result: `isError` false, `passed: false`. A setup mistake (no
   recording, nothing at the URL, the port URL is the original's) is `isError` true with the message.
 - `differences` reads `.one-anything/check.json`. `route` takes a route or a flow name, `what` a

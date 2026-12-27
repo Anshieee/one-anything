@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { compare, diffLists, notJudged, unusedAccepts } from '../src/compare.js'
+import { compare, diffLists, notJudged, unstableBetween, unusedAccepts } from '../src/compare.js'
 
 const screen = (capture, where = '/') => ({ where, viewport: '390x844', scheme: 'light', capture: { status: '200', path: where, title: 'T', ...capture } })
 
@@ -53,6 +53,28 @@ test('unstable fields are not judged, other fields still are', () => {
   assert.deepEqual(diffs.map((d) => d.what), ['title'])
   assert.equal(notJudged([screen({})], unstable).length, 1)
   assert.equal(notJudged([screen({}, '/other')], unstable).length, 0)
+})
+
+// Finding 1: an unstable list keeps the lines that changed; only differences from those lines are skipped.
+test('an unstable line hides only itself, not the rest of the list', () => {
+  const unstable = [{ where: '/', viewport: '390x844', scheme: 'light', what: 'text', lines: ['Served 3 times', 'Served 4 times'] }]
+  const was = screen({ text: ['Served 3 times', 'Terms apply', 'Price: 10 USD'] })
+  const diffs = compare([was], [screen({ text: ['Served 9 times', 'Price: 99 USD'] })], { unstable })
+  assert.ok(diffs.length > 0, 'the price and the terms still differ')
+  assert.ok(diffs.every((d) => d.was !== 'Served 3 times'), 'the unstable line is not judged')
+  assert.deepEqual(compare([was], [screen({ text: ['Served 4 times', 'Terms apply', 'Price: 10 USD'] })], { unstable }), [])
+  const added = (line) => compare([screen({ text: ['A'] })], [screen({ text: ['A', line] })], { unstable }).length
+  assert.equal(added('Served 4 times'), 0, 'an added line that was unstable is skipped')
+  assert.equal(added('Served 9 times'), 1, 'an added line that never appeared is judged')
+  assert.equal(notJudged([was], unstable).length, 1)
+})
+
+// Review: an unstable line skips as many differences as it was seen, not every equal line.
+test('an unstable line is used up once per time it was seen', () => {
+  const at = { where: '/', viewport: '390x844', scheme: 'light' }
+  const unstable = unstableBetween([{ ...at, capture: { text: ['Item', '1 like', 'Item', '1 like'] } }], [{ ...at, capture: { text: ['Item', '2 likes', 'Item', '1 like'] } }])
+  const diffs = compare([screen({ text: ['Item', '1 like', 'Item', '1 like'] })], [screen({ text: ['Item', 'ERR', 'Item', 'ERR', 'Item', 'ERR'] })], { unstable })
+  assert.ok(diffs.some((d) => d.was === '1 like'), `the second "1 like" was seen once, so it is judged: ${JSON.stringify(diffs)}`)
 })
 
 test('an accept entry for every screen still has to match what changed', () => {

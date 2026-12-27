@@ -1,9 +1,8 @@
 import { spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { setTimeout as sleep } from 'node:timers/promises'
 import { UsageError } from './cli.js'
 
 function places(env, platform) {
@@ -24,7 +23,7 @@ export function findChrome(env = process.env, platform = process.platform) {
   return places(env, platform).find((path) => existsSync(path)) ?? null
 }
 
-// Every running Chrome, so an exit or Ctrl-C never leaves one behind.
+// Every running Chrome, so an exit, Ctrl-C or a closed terminal never leaves one behind.
 const live = new Set()
 let hooked = false
 function hook() {
@@ -32,40 +31,49 @@ function hook() {
   hooked = true
   const killAll = () => { for (const browser of live) browser.killSync() }
   process.on('exit', killAll)
-  for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { killAll(); process.exit(130) })
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(signal, () => { killAll(); process.exit(130) })
 }
 
-function connect(url) {
-  return new Promise((resolve, reject) => {
-    const ws = new WebSocket(url)
-    const pending = new Map()
-    const sessions = new Map()
-    let last = 0
-    const conn = {
-      send(method, params = {}, sessionId) {
-        return new Promise((res, rej) => {
-          if (ws.readyState !== WebSocket.OPEN) return rej(new Error(`Chrome closed before ${method}`))
-          const id = ++last
-          const timer = setTimeout(() => { pending.delete(id); rej(new Error(`Chrome did not answer ${method} within 30 s`)) }, 30_000).unref()
-          pending.set(id, { res, rej, method, timer })
-          ws.send(JSON.stringify({ id, method, params, sessionId }))
-        })
-      },
-      listen: (sessionId, fn) => sessions.set(sessionId, fn),
-      forget: (sessionId) => sessions.delete(sessionId),
-      close: () => ws.close(),
-    }
-    ws.onopen = () => resolve(conn)
-    ws.onerror = () => reject(new Error(`Could not connect to Chrome at ${url}`))
-    ws.onclose = () => {
-      for (const p of pending.values()) { clearTimeout(p.timer); p.rej(new Error(`Chrome closed during ${p.method}`)) }
-      pending.clear()
-    }
-    ws.onmessage = (event) => {
-      const msg = JSON.parse(event.data)
+const PREFIX = 'one-anything-chrome-'
+const OWNER = 'one-anything-owner'
+
+// A run that was killed hard could not delete its profile. Its owner is gone, so this one does it.
+function removeDeadProfiles() {
+  let names = []
+  try { names = readdirSync(tmpdir()).filter((n) => n.startsWith(PREFIX)) } catch { return }
+  for (const name of names) {
+    const dir = join(tmpdir(), name)
+    let owner
+    try { owner = Number(readFileSync(join(dir, OWNER), 'utf8')) } catch { continue }
+    if (!Number.isInteger(owner) || owner <= 0) continue
+    try { process.kill(owner, 0); continue } catch (e) { if (e.code !== 'ESRCH') continue }
+    try { rmSync(dir, { recursive: true, force: true }) } catch {}
+  }
+}
+
+// CDP over --remote-debugging-pipe: Chrome reads fd 3 and writes fd 4, one JSON message per NUL.
+// When this process dies the pipe closes, and Chrome exits on its own.
+function connect(proc) {
+  const pending = new Map()
+  const sessions = new Map()
+  let last = 0
+  let open = true
+  let buffer = ''
+  const [, , , input, output] = proc.stdio
+  const fail = () => {
+    open = false
+    for (const p of pending.values()) { clearTimeout(p.timer); p.rej(new Error(`Chrome closed during ${p.method}`)) }
+    pending.clear()
+  }
+  output.setEncoding('utf8')
+  output.on('data', (chunk) => {
+    const parts = (buffer + chunk).split('\0')
+    buffer = parts.pop()
+    for (const part of parts) {
+      const msg = JSON.parse(part)
       if (msg.id) {
         const p = pending.get(msg.id)
-        if (!p) return
+        if (!p) continue
         pending.delete(msg.id)
         clearTimeout(p.timer)
         if (msg.error) p.rej(new Error(`${p.method}: ${msg.error.message}`))
@@ -73,18 +81,33 @@ function connect(url) {
       } else if (msg.sessionId) sessions.get(msg.sessionId)?.(msg.method, msg.params)
     }
   })
+  output.on('close', fail)
+  output.on('error', fail)
+  input.on('error', fail)
+  return {
+    send(method, params = {}, sessionId) {
+      return new Promise((res, rej) => {
+        if (!open) return rej(new Error(`Chrome closed before ${method}`))
+        const id = ++last
+        const timer = setTimeout(() => { pending.delete(id); rej(new Error(`Chrome did not answer ${method} within 30 s`)) }, 30_000).unref()
+        pending.set(id, { res, rej, method, timer })
+        input.write(`${JSON.stringify({ id, method, params, sessionId })}\0`)
+      })
+    },
+    listen: (sessionId, fn) => sessions.set(sessionId, fn),
+    forget: (sessionId) => sessions.delete(sessionId),
+    close() { open = false; input.destroy(); output.destroy() },
+  }
 }
 
-async function devtoolsUrl(profile, proc, log) {
-  const file = join(profile, 'DevToolsActivePort')
-  for (let waited = 0; waited < 20_000; waited += 50) {
-    if (proc.failed) throw new UsageError(`Could not start ${proc.spawnfile}: ${proc.failed.message}. Set CHROME_PATH to a working Chrome.`)
-    if (proc.exitCode !== null || proc.signalCode) throw new Error(`Chrome stopped while starting:\n${log()}`)
-    const [port, path] = existsSync(file) ? readFileSync(file, 'utf8').split('\n') : []
-    if (port && path) return `ws://127.0.0.1:${port.trim()}${path.trim()}`
-    await sleep(50)
-  }
-  throw new Error(`Chrome did not open its debugging port within 20 s:\n${log()}`)
+async function started(conn, proc, log) {
+  const exit = new Promise((_, reject) => {
+    proc.once('exit', () => reject(new Error(`Chrome stopped while starting:\n${log()}`)))
+    proc.once('error', (e) => reject(new UsageError(`Could not start ${proc.spawnfile}: ${e.message}. Set CHROME_PATH to a working Chrome.`)))
+  })
+  exit.catch(() => {})
+  const { product } = await Promise.race([conn.send('Browser.getVersion'), exit])
+  return product
 }
 
 function exited(proc, ms) {
@@ -105,31 +128,37 @@ export async function launch({ chromePath = findChrome() } = {}) {
       ? `CHROME_PATH is set to ${process.env.CHROME_PATH}, which does not exist.`
       : 'No Chrome, Chromium or Edge found. Install one, or set CHROME_PATH to its program file.')
   }
-  const profile = mkdtempSync(join(tmpdir(), 'one-anything-chrome-'))
+  removeDeadProfiles()
+  const profile = mkdtempSync(join(tmpdir(), PREFIX))
+  writeFileSync(join(profile, OWNER), String(process.pid))
   const args = [
-    '--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run',
+    '--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-pipe', '--no-first-run',
     '--no-default-browser-check', '--disable-extensions', '--disable-sync', '--disable-background-networking',
     '--disable-component-update', '--disable-default-apps', '--disable-background-timer-throttling',
     '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--mute-audio',
-    '--disable-features=Translate,MediaRouter,OptimizationHints', '--hide-scrollbars', '--force-color-profile=srgb',
-    '--password-store=basic', '--use-mock-keychain', '--lang=en-US', '--accept-lang=en-US', 'about:blank',
+    // No spare renderer: every page gets a fresh context anyway, and the spare costs a quarter of the CPU.
+    '--disable-features=Translate,MediaRouter,OptimizationHints,SpareRendererForSitePerProcess,WebUIOmniboxPopup', '--hide-scrollbars', '--force-color-profile=srgb',
+    '--password-store=basic', '--use-mock-keychain', '--lang=en-US', '--accept-lang=en-US',
+    '--disable-component-extensions-with-background-pages', 'about:blank',
   ]
   if (process.platform === 'linux' && process.env.CI) args.push('--no-sandbox')
   // Its own process group, so killing the group also stops Chrome's helper processes.
   const group = process.platform !== 'win32'
-  const proc = spawn(chromePath, args, { stdio: ['ignore', 'ignore', 'pipe'], detached: group })
+  const proc = spawn(chromePath, args, { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'], detached: group })
   let log = ''
   proc.stderr.on('data', (chunk) => { log = (log + chunk).slice(-2000) })
-  proc.on('error', (error) => { proc.failed = error })
+  proc.on('error', () => {}) // reported by started()
+  const conn = connect(proc)
   const kill = () => {
     try { if (group && proc.pid) process.kill(-proc.pid, 'SIGKILL'); else proc.kill('SIGKILL') } catch {}
+    conn.close()
     proc.stderr.destroy()
   }
-  let conn = null
   let closed = false
   const browser = {
     pid: proc.pid,
     profile,
+    version: '',
     killSync() {
       live.delete(browser)
       kill()
@@ -140,7 +169,6 @@ export async function launch({ chromePath = findChrome() } = {}) {
       closed = true
       live.delete(browser)
       // The profile is thrown away, so there is nothing to shut down gracefully.
-      conn?.close()
       kill()
       await exited(proc, 5000)
       await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
@@ -152,6 +180,7 @@ export async function launch({ chromePath = findChrome() } = {}) {
       const listeners = new Map()
       conn.listen(sessionId, (method, params) => { for (const fn of listeners.get(method) ?? []) fn(params) })
       return {
+        browser: browser.version,
         send: (method, params) => conn.send(method, params, sessionId),
         on(method, fn) { listeners.set(method, [...(listeners.get(method) ?? []), fn]) },
         async close() {
@@ -164,7 +193,7 @@ export async function launch({ chromePath = findChrome() } = {}) {
   live.add(browser)
   hook()
   try {
-    conn = await connect(await devtoolsUrl(profile, proc, () => log))
+    browser.version = await started(conn, proc, () => log)
     return browser
   } catch (error) {
     await browser.close()

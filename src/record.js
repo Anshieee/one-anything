@@ -1,24 +1,41 @@
-import { createHash } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { UsageError } from './cli.js'
 import { launch } from './browser.js'
-import { compare, screenKey } from './compare.js'
-import { loadConfig, parseOptions } from './config.js'
-import { play, plan } from './play.js'
+import { compare, screenKey, unstableBetween } from './compare.js'
+import { loadConfig, parseOptions, parseStep } from './config.js'
+import { play, plan, shown } from './play.js'
+import { clean } from './capture.js'
 
+export const VERSION = 2
+export const TOOL = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 const LOCKED = ['routes', 'viewports', 'schemes', 'clock', 'flows']
+// What must be the same in both runs of the original, or the recording is not worth keeping.
+const FIRM = ['screen', 'step', 'status', 'path', 'settled']
 const SHOT = /^shots\/\d{4}\.png$/
 const AGAIN = 'Record again: one-anything record'
 const sha = (buf) => createHash('sha256').update(buf).digest('hex')
-const locked = (config) => Object.fromEntries(LOCKED.map((k) => [k, config[k]]))
 
 export const HELP = `Usage: one-anything record [-C <dir>] [--url <original>] [--only <route or flow>]
 
 Plays every route and flow in one-anything.json on the original app twice in headless Chrome
-and keeps what it shows in recording/. Whatever differs between the two runs is unstable and
-not judged by check.
+and keeps what it shows in recording/. Lines and fields that differ between the two runs are
+unstable and not judged by check.
 `
+
+/** The config parts that shape a recording. Text typed into a password field becomes a salted hash. */
+function locked(config, secrets, salt) {
+  const parts = Object.fromEntries(LOCKED.map((k) => [k, config[k]]))
+  parts.flows = Object.fromEntries(Object.entries(config.flows).map(([name, steps]) => [name, steps.map((text, i) => {
+    if (!secrets.some((s) => s.source === name && s.step === i)) return text
+    return `${shown(parseStep(text), true)} sha256:${sha(`${salt}${parseStep(text).value}`).slice(0, 16)}`
+  })]))
+  return parts
+}
+
+/** This system, to tell a check on another one apart. */
+export const madeWith = (browser) => ({ browser, platform: `${process.platform} ${process.arch}`, tool: TOOL })
 
 /** Fail early, with a plain message, when nothing answers at the URL. */
 export async function reachable(url) {
@@ -45,12 +62,18 @@ export function readRecording(dir, config) {
       throw new UsageError(`recording/${name} changed since it was recorded. ${AGAIN}`)
     }
   }
+  const recording = JSON.parse(readFileSync(join(root, 'recording.json'), 'utf8'))
+  if (recording.version !== VERSION) throw new UsageError(`The recording was made by an older one-anything. ${AGAIN}`)
+  for (const s of recording.screens) {
+    if (s.shot !== null && !SHOT.test(s.shot)) throw new UsageError(`recording/recording.json changed since it was recorded. ${AGAIN}`)
+  }
+  const now = locked(config, recording.secrets ?? [], lock.salt ?? '')
   for (const key of LOCKED) {
-    if (JSON.stringify(lock.config?.[key]) !== JSON.stringify(config[key])) {
+    if (JSON.stringify(lock.config?.[key]) !== JSON.stringify(now[key])) {
       throw new UsageError(`"${key}" in one-anything.json changed since the recording. ${AGAIN}`)
     }
   }
-  return JSON.parse(readFileSync(join(root, 'recording.json'), 'utf8'))
+  return recording
 }
 
 function writeRecording(dir, recording, config) {
@@ -70,7 +93,22 @@ function writeRecording(dir, recording, config) {
   writeFileSync(join(root, 'recording.json'), json)
   files['recording.json'] = sha(json)
   const note = 'Written by one-anything record. Do not edit this folder by hand: record again instead.'
-  writeFileSync(join(root, 'lock.json'), `${JSON.stringify({ note, config: locked(config), files }, null, 2)}\n`)
+  const salt = randomBytes(16).toString('hex')
+  writeFileSync(join(root, 'lock.json'), `${JSON.stringify({ note, salt, config: locked(config, recording.secrets, salt), files }, null, 2)}\n`)
+}
+
+/** Why two runs of the original cannot make a recording, or an empty list. */
+function disagreements(first, second) {
+  const at = (s) => `${s.where} (${s.viewport} ${s.scheme})`
+  const out = []
+  for (const [run, screens] of [[1, first], [2, second]]) {
+    for (const s of screens) if (s.capture.step) out.push(`  ${at(s)}, run ${run}: ${s.capture.step}`)
+  }
+  const show = (v) => (v === null ? 'missing' : JSON.stringify(v))
+  for (const d of compare(first, second)) {
+    if (FIRM.includes(d.what) && d.what !== 'step') out.push(`  ${at(d)}: ${d.what} was ${show(d.was)} in run 1 and ${show(d.now)} in run 2`)
+  }
+  return out.map(clean).map((l) => `  ${l}`)
 }
 
 export async function run(argv, io) {
@@ -85,40 +123,41 @@ export async function run(argv, io) {
     try { previous = readRecording(opts.dir, config) } catch (e) {
       throw new UsageError(`--only adds to a full recording, and there is none that fits: ${e.message}`)
     }
-    // Keep the old screens' PNGs in memory: the folder is rewritten.
+    // Keep the old screens' PNGs in memory: the folder is rewritten. readRecording checked each name.
     for (const s of previous.screens) s.png = s.shot ? readFileSync(join(opts.dir, 'recording', s.shot)) : null
   }
   await reachable(base)
   const browser = io.browser ?? (await launch())
+  const env = {}
   let first
   let second
   try {
     io.out(`Playing ${base} twice...\n`)
-    first = await play(browser, config, base, { only: opts.only })
-    second = await play(browser, config, base, { only: opts.only })
+    first = await play(browser, config, base, { only: opts.only, env })
+    second = await play(browser, config, base, { only: opts.only, env: {} })
   } finally {
     if (!io.browser) await browser.close()
   }
-  const broken = first.filter((s) => s.capture.step)
-  if (broken.length) {
-    const lines = broken.map((s) => `  ${s.where} (${s.viewport} ${s.scheme}): ${s.capture.step}`)
-    throw new UsageError(`These steps failed on the original, so nothing was recorded:\n${lines.join('\n')}\nFix the flows in one-anything.json, then record again.`)
+  const wrong = disagreements(first, second)
+  if (wrong.length) {
+    throw new UsageError(`The two runs of the original did not do the same, so nothing was recorded:\n${wrong.join('\n')}\n`
+      + 'Fix the flow, reset the app\'s server state between runs (data the first run saved), or add a wait step, then record again.')
   }
-  const seen = new Set()
-  let unstable = compare(first, second).map(({ where, viewport, scheme, what }) => ({ where, viewport, scheme, what }))
-    .filter((u) => !seen.has(`${screenKey(u)}\n${u.what}`) && seen.add(`${screenKey(u)}\n${u.what}`))
+  let unstable = unstableBetween(first, second)
   let screens = first
+  let secrets = env.secrets
   if (previous) {
     const keep = (s) => s.source !== opts.only
     screens = [...previous.screens.filter(keep), ...first].sort((a, b) => order(config, a) - order(config, b))
     unstable = [...previous.unstable.filter((u) => previous.screens.some((s) => keep(s) && screenKey(s) === screenKey(u))), ...unstable]
+    secrets = [...(previous.secrets ?? []).filter(keep), ...secrets]
   }
-  writeRecording(opts.dir, { version: 1, original: base, clock: config.clock, screens, unstable }, config)
+  writeRecording(opts.dir, { version: VERSION, original: base, clock: config.clock, madeWith: madeWith(env.browser), secrets, screens, unstable }, config)
   io.out(`Recorded ${first.length} screens of ${base} in ${join(opts.dir, 'recording')}.\n`)
   for (const s of first) if (s.capture.settled === 'no') io.out(`  Never settled: ${s.where} (${s.viewport} ${s.scheme}). It kept changing for 10 s; captured as it was.\n`)
   if (unstable.length) {
     io.out('Unstable on the original, so check will not judge these:\n')
-    for (const u of unstable) io.out(`  ${u.where} (${u.viewport} ${u.scheme}): ${u.what}\n`)
+    for (const u of unstable) io.out(`  ${u.where} (${u.viewport} ${u.scheme}): ${u.what}${u.lines ? ` ${u.lines.map((l) => JSON.stringify(l)).join(', ')}` : ''}\n`)
   }
   io.out('Next: one-anything check plays the port and compares it with this recording.\n')
   return 0

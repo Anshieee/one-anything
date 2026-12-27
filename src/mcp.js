@@ -5,6 +5,7 @@ import { isAbsolute, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { UsageError } from './cli.js'
 import { launch } from './browser.js'
+import { verdict } from './check.js'
 import { FIELDS } from './compare.js'
 import { loadConfig } from './config.js'
 import { plan } from './play.js'
@@ -190,14 +191,15 @@ export function serve({ input, write, log = () => {}, launchBrowser = launch }) 
       const check = readCheck(args.dir)
       const different = check.screens.filter((s) => s.differences.length)
       const lines = [out.trim().split('\n').filter((l) => /screens the same/.test(l))[0] ?? `Exit ${code}.`]
-      lines.push(check.passed ? 'The port behaves like the recording.' : 'The port behaves differently.')
+      // Never a plain pass when only a part was checked or something was not judged.
+      lines.push(check.passed ? verdict(check) : 'The port behaves differently.')
       for (const s of different.slice(0, 10)) lines.push(`  ${at(s)}: ${s.differences.length} different`)
       if (different.length > 10) lines.push(`  and ${different.length - 10} more screens`)
       if (check.unused.length) lines.push(`${check.unused.length} accept entries matched nothing; a person should remove them from one-anything.json.`)
       if (!check.passed) lines.push('Next: call differences to read them, then fix the port. Do not change the recording or the flows to get a pass.')
       return {
         text: lines.join('\n'),
-        structured: { passed: check.passed, summary: check.summary, differentScreens: different.map((s) => ({ where: s.where, viewport: s.viewport, scheme: s.scheme, differences: s.differences.length })), unused: check.unused },
+        structured: { passed: check.passed, ...(check.only !== undefined && { only: check.only }), summary: check.summary, differentScreens: different.map((s) => ({ where: s.where, viewport: s.viewport, scheme: s.scheme, differences: s.differences.length })), unused: check.unused },
       }
     } finally {
       await browser.close()

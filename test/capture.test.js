@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import { after, before, describe, test } from 'node:test'
+import { BASE, harness, readJson, skip } from './fixtures/web/harness.js'
+import { MORE_FAULTS, part, serve } from './fixtures/web/apps.js'
+
+// Frames, slots, states, hit tests and origins. The timing, dialog and secret pages are in late.test.js.
+const SOURCES = ['/widgets', '/states', '/go', '/share', '/ticker', 'overlay', 'link named like an option']
+
+// The tests share only the recording, which each check copies: they run side by side.
+describe('what a screen captures, in headless Chrome', { skip, concurrency: true }, () => {
+  const h = harness()
+  let original, honest, recorded, base, rec
+  const screen = (where) => rec.screens.find((s) => s.where === where)?.capture
+
+  before(async () => {
+    ;[original, honest] = await Promise.all([serve('original'), serve('port'), h.start()])
+    base = { ...BASE, original: original.url, port: honest.url, ...part(SOURCES) }
+    recorded = h.folder(base)
+    const { code, out } = await h.call(recorded, 'record')
+    assert.equal(code, 0, out)
+    rec = readJson(recorded, 'recording', 'recording.json')
+  })
+
+  after(async () => {
+    await h.stop()
+    await Promise.all([original?.close(), honest?.close()])
+  })
+
+  test('the honest port passes all of it', async () => {
+    const { code, out } = await h.call(h.copy(recorded, base), 'check')
+    assert.equal(code, 0, out)
+    assert.match(out, /The port behaves like the recording\.\n$/)
+  })
+
+  // Finding 3: slotted light DOM, same-origin frames with a prefix, other-origin frames by title and origin.
+  test('slots and frames are read', () => {
+    const w = screen('/widgets')
+    assert.deepEqual(w.text, ['Card', 'Hello', 'frame "Payment" › Card details', 'frame "Payment" › Total: 10 USD', 'frame "Payment" › Pay'])
+    assert.ok(w.controls.includes('frame "Payment" › button "Pay"'), w.controls)
+    assert.deepEqual(w.frames, ['iframe "Payment" /frame', 'iframe "Ad" http://127.0.0.1:9'])
+  })
+
+  // Finding 4: states and kinds of control.
+  test('control states, options, progress, description and aria-current are read', () => {
+    const s = screen('/states')
+    for (const line of [
+      'button "Bold" pressed', 'tab "One" selected', 'tab "Two"',
+      'textbox "Name" = "Ann" required read-only invalid description="Your full name"',
+      'combobox "Size" = "M" collapsed', 'option "S"', 'option "M" selected', 'option "L"',
+      'progressbar "Upload" = "40"', 'meter "Disk" = "6"',
+    ]) assert.ok(s.controls.includes(line), `${line} in ${JSON.stringify(s.controls)}`)
+    assert.ok(s.links.includes('"States" → /states current="page"'), s.links)
+  })
+
+  // Finding 9: the browser's own hit test; pointer-events: none and a label's parts are fine.
+  test('a click through pointer-events: none and on a covered label part reaches its control', () => {
+    const last = screen('overlay › 3. click Remember me')
+    assert.ok(last.text.includes('Went on'), last.text)
+    assert.ok(last.controls.includes('checkbox "Remember me" checked'), last.controls)
+  })
+
+  // Finding 11: the app's own origin is not part of its text or values.
+  test('the app origin is taken out of text and values', () => {
+    const s = screen('/share')
+    assert.deepEqual(s.text, ['Share: /note/1', '/note/1'])
+    assert.ok(s.controls.includes('textbox "Link" = "/note/1" read-only'), s.controls)
+    assert.ok(s.links.includes('"/note/1" → /note/1'), s.links)
+  })
+
+  // Review: a value keeps its spaces; only control characters go.
+  test('field values keep their spaces', () => {
+    assert.ok(screen('/share').controls.includes('textbox "Spaced" = "  two  spaces "'), screen('/share').controls)
+  })
+
+  // Review: options are captured, but a click on a name finds the link, not an option with that name.
+  test('a click target is not an option unless the step says so', () => {
+    assert.equal(screen('link named like an option › 2. click M').step, '')
+  })
+
+  // Review: a timeout that keeps setting a new one is not a reason to wait 10 s.
+  test('an endless chain of timeouts still settles', () => {
+    assert.equal(screen('/ticker').settled, 'yes')
+  })
+
+  test('each planted fault is caught by the expected what', { concurrency: true }, async (t) => {
+    const faults = Object.entries(MORE_FAULTS).filter(([, [, only]]) => SOURCES.includes(only))
+    await Promise.all(faults.map(([fault, [what, only]]) => t.test(fault, async () => {
+      const app = await serve('port', fault)
+      try {
+        const { code, out } = await h.call(h.copy(recorded, base), 'check', '--url', app.url, '--only', only)
+        assert.equal(code, 1, out)
+        assert.match(out, new RegExp(`^  ${what}: `, 'm'), out)
+      } finally {
+        await app.close()
+      }
+    })))
+  })
+})

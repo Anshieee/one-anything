@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises'
 import { UsageError } from './cli.js'
 import { parseStep } from './config.js'
-import { capture, prepare, settle, targets } from './capture.js'
+import { capture, clean, isPassword, prepare, settle, targets } from './capture.js'
 
 const CLICKS = { hover: 0, click: 1, 'double-click': 2 }
 const TYPEABLE = ['textbox', 'searchbox', 'combobox', 'spinbutton']
@@ -35,25 +35,66 @@ async function find(page, target, kind) {
   throw new Error(`${hits.length ? 'More than one' : 'No'} ${what}. On screen: ${names.join(', ') || 'none'}`)
 }
 
-async function act(page, t, step, base) {
+// Runs in the page on the target, with the element the browser's hit test found.
+// Returns '' when the pointer reaches the target, otherwise what covers it.
+function reaches(hit) {
+  const target = this.nodeType === 3 ? this.parentElement : this
+  for (let n = hit; n; n = n.parentNode ?? n.host ?? null) if (n === target) return ''
+  const label = hit.closest?.('label')
+  if (label && (label.control === target || label.contains(target))) return ''
+  if (target.labels && [...target.labels].some((l) => l.contains(hit))) return ''
+  if (target.tagName === 'LABEL' && target.control && (target.control === hit || target.control.contains(hit))) return ''
+  const el = hit.nodeType === 1 ? hit : hit.parentElement
+  const text = String(el.getAttribute('aria-label') || el.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40)
+  return `<${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${[...el.classList].map((c) => `.${c}`).join('')}>${text ? ` "${text}"` : ''}`
+}
+
+async function pointAt(page, backendNodeId, name) {
+  await page.send('DOM.scrollIntoViewIfNeeded', { backendNodeId })
+  const { quads } = await page.send('DOM.getContentQuads', { backendNodeId })
+  if (!quads.length) throw new Error(`"${name}" has no size on screen, so the pointer cannot reach it`)
+  const q = quads[0]
+  const at = { x: Math.round((q[0] + q[2] + q[4] + q[6]) / 4), y: Math.round((q[1] + q[3] + q[5] + q[7]) / 4) }
+  // The browser's own hit test: it skips pointer-events: none, as a real pointer does.
+  let hit
+  try {
+    hit = await page.send('DOM.getNodeForLocation', { ...at, includeUserAgentShadowDOM: false, ignorePointerEventsNone: false })
+  } catch {
+    throw new Error(`"${name}" is outside the visible page, so the pointer cannot reach it`)
+  }
+  if (hit.backendNodeId !== backendNodeId) {
+    let cover
+    try {
+      const object = async (id) => (await page.send('DOM.resolveNode', { backendNodeId: id })).object.objectId
+      const r = await page.send('Runtime.callFunctionOn', {
+        objectId: await object(backendNodeId), functionDeclaration: reaches.toString(), arguments: [{ objectId: await object(hit.backendNodeId) }], returnByValue: true,
+      })
+      cover = clean(r.result?.value)
+    } catch {
+      cover = 'something the browser could not name'
+    }
+    if (cover) throw new Error(`"${name}" is covered by ${cover}, so the pointer cannot reach it`)
+  }
+  return at
+}
+
+async function act(page, t, step, base, job) {
   if (step.kind === 'open') {
     t.loaded = false
     const r = await page.send('Page.navigate', { url: new URL(step.path, base).href })
     if (r.errorText) { t.loaded = true; throw new Error(`Could not open ${step.path}: ${r.errorText}`) }
   } else if (step.kind in CLICKS) {
-    const backendNodeId = await find(page, step.target, 'click')
-    await page.send('DOM.scrollIntoViewIfNeeded', { backendNodeId })
-    const { quads } = await page.send('DOM.getContentQuads', { backendNodeId })
-    if (!quads.length) throw new Error(`"${step.target.name}" has no size on screen, so the pointer cannot reach it`)
-    const q = quads[0]
-    const at = { x: (q[0] + q[2] + q[4] + q[6]) / 4, y: (q[1] + q[3] + q[5] + q[7]) / 4 }
+    const at = await pointAt(page, await find(page, step.target, 'click'), step.target.name)
     await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...at })
     for (let clickCount = 1; clickCount <= CLICKS[step.kind]; clickCount++) {
       await page.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...at, button: 'left', buttons: 1, clickCount })
       await page.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...at, button: 'left', buttons: 0, clickCount })
     }
   } else if (step.kind === 'type') {
-    await page.send('DOM.focus', { backendNodeId: await find(page, step.target, 'type') })
+    const backendNodeId = await find(page, step.target, 'type')
+    // While recording, a password field makes the typed text secret; a check uses the recording's choice.
+    if (!job.secrets && (await isPassword(page, backendNodeId))) job.found.push(job.index)
+    await page.send('DOM.focus', { backendNodeId })
     await page.send('Input.insertText', { text: step.value })
   } else if (step.kind === 'press') {
     const [code, name, text, key] = KEYS[step.key] ?? [step.key.toUpperCase().charCodeAt(0), '', step.key]
@@ -65,40 +106,96 @@ async function act(page, t, step, base) {
   }
 }
 
-async function runJob(browser, job, base, clock) {
+export const SECRET = '(secret)'
+
+/** The step as shown in `where`: text typed into a password field is masked. */
+export const shown = (step, secret) => (secret ? `${step.text.slice(0, step.text.indexOf(' = ') + 3)}${SECRET}` : step.text)
+
+// How a typed secret can show up: as typed, with spaces collapsed, and URL- or form-encoded.
+function forms(secret) {
+  const form = (s) => encodeURIComponent(s).replace(/[!'()*~]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)
+  const out = new Set()
+  for (const s of [secret, clean(secret)]) {
+    for (const f of [s, encodeURIComponent(s), form(s), form(s).replace(/%20/g, '+')]) if (f.trim()) out.add(f)
+  }
+  return [...out].sort((a, b) => b.length - a.length)
+}
+
+/** Replace every secret, in each form it can take, in every string of a value. */
+export function mask(value, secrets) {
+  const all = secrets.flatMap(forms)
+  const go = (v) => {
+    if (typeof v === 'string') return all.reduce((s, f) => s.split(f).join(SECRET), v)
+    if (Array.isArray(v)) return v.map(go)
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, go(x)]))
+    return v
+  }
+  return go(value)
+}
+
+async function runJob(browser, job, base, clock, env) {
   const page = await browser.newPage()
+  env.browser ||= page.browser ?? ''
   const origin = new URL(base).origin
   const screens = []
+  const secrets = []
+  const state = { secrets: job.secrets, found: [] }
   try {
     const t = await prepare(page, { clock, viewport: job.viewport, scheme: job.scheme, origin })
     for (const [i, step] of job.steps.entries()) {
       let error = ''
-      try { await act(page, t, step, base) } catch (e) { error = e.message }
+      try { await act(page, t, step, base, { ...state, index: i }) } catch (e) { error = clean(e.message) }
+      const secret = job.secrets ? job.secrets.includes(i) : state.found.includes(i)
+      if (secret && step.value.trim()) secrets.push(step.value)
       const settled = await settle(page, t)
       let shot
-      try { shot = await capture(page, t, origin) } catch (e) { shot = { capture: {}, png: null }; error ||= `Could not capture the screen: ${e.message}` }
+      try { shot = await capture(page, t, origin) } catch (e) { shot = { capture: {}, png: null }; error ||= `Could not capture the screen: ${clean(e.message)}` }
       Object.assign(shot.capture, { step: error, settled: settled ? 'yes' : 'no' })
-      const where = job.kind === 'route' ? job.source : `${job.source} › ${i + 1}. ${step.text}`
+      shot.capture = mask(shot.capture, secrets)
+      const where = job.kind === 'route' ? job.source : `${job.source} › ${i + 1}. ${shown(step, secret)}`
       screens.push({ source: job.source, where, viewport: size(job.viewport), scheme: job.scheme, ...shot })
       if (error) break
     }
   } finally {
     await page.close()
   }
+  for (const step of state.found) if (!env.secrets.some((s) => s.source === job.source && s.step === step)) env.secrets.push({ source: job.source, step })
   return screens
 }
 
-/** Play the plan against one app. Each route or flow runs in its own browser context. */
-export async function play(browser, config, base, { only, concurrency = 4 } = {}) {
-  const jobs = plan(config, only)
+/**
+ * Play the plan against one app. Each route or flow runs in its own browser context.
+ * `secrets` ({source, step} from a recording) fixes which typed text is masked; without it,
+ * text typed into a password field is. `env` gets the browser and the secrets found.
+ */
+export async function play(browser, config, base, { only, concurrency = 6, secrets, env = {} } = {}) {
+  env.browser ??= ''
+  env.secrets ??= []
+  const jobs = plan(config, only).map((job) => ({
+    ...job, secrets: secrets && secrets.filter((s) => s.source === job.source).map((s) => s.step),
+  }))
   const results = new Array(jobs.length)
+  // Longest flows first, so one long flow does not start last; results keep the plan's order.
+  const queue = jobs.map((job, i) => i).sort((a, b) => jobs[b].steps.length - jobs[a].steps.length || a - b)
   let next = 0
   const worker = async () => {
-    while (next < jobs.length) {
-      const i = next++
-      results[i] = await runJob(browser, jobs[i], base, config.clock)
+    while (next < queue.length) {
+      const i = queue[next++]
+      results[i] = await runJob(browser, jobs[i], base, config.clock, env)
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker))
+  env.secrets.sort((a, b) => a.source.localeCompare(b.source) || a.step - b.step)
+  // A field that is a password at one viewport or scheme makes that step secret at all of them.
+  const chosen = secrets ?? env.secrets
+  jobs.forEach((job, j) => {
+    const steps = chosen.filter((s) => s.source === job.source).map((s) => s.step)
+    if (!steps.length) return
+    const values = steps.map((k) => job.steps[k]?.value).filter((v) => v?.trim())
+    results[j].forEach((screen, k) => {
+      if (job.kind === 'flow') screen.where = `${job.source} › ${k + 1}. ${shown(job.steps[k], steps.includes(k))}`
+      screen.capture = mask(screen.capture, values)
+    })
+  })
   return results.flat()
 }

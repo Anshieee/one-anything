@@ -1,10 +1,23 @@
 import { setTimeout as sleep } from 'node:timers/promises'
 
-const KEY = '__oneAnythingQuietMs'
+const KEY = '__oneAnything'
 const QUIET = 300
-const CONTROLS = ['button', 'checkbox', 'radio', 'switch', 'textbox', 'searchbox', 'combobox', 'listbox', 'slider', 'spinbutton', 'tab', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'treeitem']
+const CONTROLS = ['button', 'checkbox', 'radio', 'switch', 'textbox', 'searchbox', 'combobox', 'listbox', 'option', 'slider', 'spinbutton', 'progressbar', 'meter', 'tab', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'treeitem']
 
-/** Runs before any page script: fixed clock, seeded Math.random, a DOM-quiet timer. */
+/** Control characters out, whitespace collapsed: page text is printed to a terminal. */
+export const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/[\x00-\x1f\x7f-\x9f]/g, '').trim()
+// A field value keeps its spaces: a port that trims typed text must show. Newlines are written \n.
+const raw = (s) => String(s ?? '').replace(/\r?\n/g, '\\n').replace(/[\x00-\x1f\x7f-\x9f]/g, '')
+// The app's own origin out of a string, but not out of a longer one (:3000 in :30001).
+const stripper = (origin) => {
+  const pattern = new RegExp(`${origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d])`, 'g')
+  return (s) => String(s).replace(pattern, '')
+}
+
+/**
+ * Runs before any page script: fixed clock, seeded Math.random, a DOM-quiet timer, and a count
+ * of pending timeouts of at most 1 s, so a debounce or a short delay is waited for.
+ */
 export function initScript(clock, seed = 1) {
   return `(() => {
   const RealDate = Date, offset = ${Date.parse(clock)} - RealDate.now()
@@ -22,44 +35,91 @@ export function initScript(clock, seed = 1) {
   }
   let last = performance.now()
   new MutationObserver(() => { last = performance.now() }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true })
-  Object.defineProperty(globalThis, '${KEY}', { value: () => performance.now() - last })
+  const setT = setTimeout, clearT = clearTimeout, clearI = clearInterval, pending = new Set()
+  let watch = true
+  // A timeout set from inside a tracked one is a chain; after three links (a clock, a poll) it is not waited for.
+  let depth = 0
+  globalThis.setTimeout = function (fn, delay, ...args) {
+    if (!watch || depth >= 3 || typeof fn !== 'function' || !((Number(delay) || 0) <= 1000)) return setT(fn, delay, ...args)
+    const link = depth + 1
+    const id = setT(function (...a) {
+      pending.delete(id)
+      depth = link
+      try { return fn.apply(this, a) } finally { depth = 0 }
+    }, delay, ...args)
+    pending.add(id)
+    return id
+  }
+  globalThis.clearTimeout = (id) => { pending.delete(id); return clearT(id) }
+  globalThis.clearInterval = (id) => { pending.delete(id); return clearI(id) }
+  Object.defineProperty(globalThis, '${KEY}', { value: Object.freeze({
+    quiet: () => performance.now() - last,
+    timers: () => pending.size,
+    // A chain of timeouts that never ends is not waited for again.
+    ignoreTimers: () => { watch = false; pending.clear() },
+  }) })
 })()`
 }
 
 // Runs in the page. Returns plain data only.
 function collect() {
-  const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim()
+  const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/[\x00-\x1f\x7f-\x9f]/g, '').trim()
   const skip = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'SELECT', 'TEXTAREA', 'svg'])
   const lines = []
+  const images = []
+  const frames = []
+  let prefix = ''
   let line = ''
-  const flush = () => { const t = clean(line); if (t) lines.push(t); line = '' }
-  const walk = (parent) => {
-    for (const node of parent.childNodes) {
+  const flush = () => { const t = clean(line); if (t) lines.push(prefix + t); line = '' }
+  const shown = (el) => el.checkVisibility({ visibilityProperty: true }) && !el.closest('[aria-hidden="true"]')
+  // The same label as the accessibility lists use: the frame's title, else its name.
+  const label = (frame) => `frame "${clean(frame.title || frame.name)}" › `
+  const walk = (nodes) => {
+    for (const node of nodes) {
       if (node.nodeType === 3) { line += node.data; continue }
       if (node.nodeType !== 1 || skip.has(node.tagName) || node.getAttribute('aria-hidden') === 'true') continue
-      const display = getComputedStyle(node).display
-      if (display === 'contents') { walk(node); continue }
+      // A slot shows what is assigned to it, or its own content when nothing is.
+      if (node.tagName === 'SLOT') { walk(node.assignedNodes({ flatten: true })); continue }
+      const display = node.ownerDocument.defaultView.getComputedStyle(node).display
+      if (display === 'contents') { walk(node.childNodes); continue }
       if (!node.checkVisibility({ visibilityProperty: true })) continue
       if (node.tagName === 'BR') { flush(); continue }
+      if (node.tagName === 'IMG' || node.getAttribute('role') === 'img') {
+        const alt = node.tagName === 'IMG' ? node.getAttribute('alt') : node.getAttribute('aria-label')
+        images.push(prefix + (alt === null ? 'img (no alt)' : `img "${clean(alt)}"`))
+      }
+      if (node.tagName === 'IFRAME') {
+        flush()
+        let src = node.getAttribute('src') ? new URL(node.getAttribute('src'), node.baseURI) : null
+        const own = node.contentDocument
+        const where = !src ? 'about:blank' : src.origin === location.origin ? src.pathname + src.search : src.protocol === 'about:' ? src.href : src.origin
+        frames.push(`${prefix}iframe "${clean(node.title || node.name)}" ${where}`)
+        if (own?.body && (!src || src.origin === location.origin || src.protocol === 'about:')) {
+          const outer = prefix
+          prefix += label(node)
+          walk(own.body.childNodes)
+          flush()
+          prefix = outer
+        }
+        continue
+      }
       if (node.tagName === 'INPUT' && ['submit', 'button', 'reset'].includes(node.type)) line += ` ${node.value} `
       const block = !display.startsWith('inline')
       if (block) flush(); else if (display !== 'inline') line += ' '
-      walk(node.shadowRoot ?? node)
+      walk((node.shadowRoot ?? node).childNodes)
       if (block) flush(); else if (display !== 'inline') line += ' '
     }
   }
-  walk(document.body ?? document.documentElement)
+  walk((document.body ?? document.documentElement).childNodes)
   flush()
-  const shown = (el) => el.checkVisibility({ visibilityProperty: true }) && !el.closest('[aria-hidden="true"]')
-  const images = [...document.querySelectorAll('img, [role="img"]')].filter(shown).map((el) => {
-    const alt = el.tagName === 'IMG' ? el.getAttribute('alt') : el.getAttribute('aria-label')
-    return alt === null ? 'img (no alt)' : `img "${clean(alt)}"`
-  })
   const canonical = document.querySelector('link[rel="canonical"]')?.href
   const root = document.documentElement
   return {
     lines,
     images,
+    frames,
+    origin: location.origin,
+    pathname: location.pathname,
     path: location.pathname + location.search + location.hash,
     title: clean(document.title),
     lang: root.lang,
@@ -75,33 +135,45 @@ async function evaluate(page, expression) {
   return r.result.value
 }
 
-const firstLine = (s) => String(s ?? '').split('\n')[0].trim()
+const firstLine = (s) => clean(String(s ?? '').split('\n')[0])
 
-/** Set up a fresh page: emulation, the init script, and listeners for status, errors and requests. */
+/** Set up a fresh page: emulation, the init script, and listeners for status, errors, dialogs and requests. */
 export async function prepare(page, { clock, viewport, scheme, origin }) {
-  const t = { inflight: new Set(), urls: new Map(), lastNet: Date.now(), status: null, loaded: true, errors: [], console: [], failed: new Set() }
+  const t = { inflight: new Set(), urls: new Map(), lastNet: Date.now(), status: null, docPath: null, loaded: true, errors: [], console: [], dialogs: [], failed: new Set() }
   const local = (url) => { try { return new URL(url).origin === origin } catch { return false } }
   const pathOf = (url) => { const u = new URL(url); return u.pathname + u.search }
+  const active = () => { t.lastNet = Date.now() }
+  const done = (p) => { t.inflight.delete(p.requestId); active() }
   page.on('Network.requestWillBeSent', (p) => {
     // "Other" is the browser's own fetching, such as the favicon.
-    if (['EventSource', 'WebSocket', 'Other'].includes(p.type) || !/^https?:/.test(p.request.url)) return
-    t.inflight.add(p.requestId)
-    t.urls.set(p.requestId, p.request.url)
-    t.lastNet = Date.now()
+    if (p.type === 'Other' || !/^https?:/.test(p.request.url)) return
+    t.inflight.add(p.requestId) // an event stream counts until it answers, then by its messages
+    if (p.type !== 'EventSource') t.urls.set(p.requestId, p.request.url)
+    active()
   })
-  const done = (p) => { t.inflight.delete(p.requestId); t.lastNet = Date.now() }
   page.on('Network.loadingFinished', done)
   page.on('Network.loadingFailed', (p) => {
     done(p)
     const url = t.urls.get(p.requestId)
     if (!p.canceled && url && local(url)) t.failed.add(`failed ${pathOf(url)}`)
   })
+  // A socket counts as a request until its handshake is answered; after that its frames are activity.
+  page.on('Network.webSocketCreated', (p) => { t.inflight.add(p.requestId); active() })
+  for (const event of ['webSocketHandshakeResponseReceived', 'webSocketClosed']) page.on(`Network.${event}`, done)
+  for (const event of ['webSocketFrameReceived', 'eventSourceMessageReceived']) page.on(`Network.${event}`, active)
   page.on('Network.responseReceived', (p) => {
-    if (p.type === 'Document' && p.frameId === t.frameId) t.status = p.response.status
-    else if (p.type !== 'Other' && p.response.status >= 400 && local(p.response.url)) t.failed.add(`${p.response.status} ${pathOf(p.response.url)}`)
+    if (p.type === 'EventSource') done(p)
+    if (p.type === 'Document' && p.frameId === t.frameId) {
+      t.status = p.response.status
+      t.docPath = new URL(p.response.url).pathname
+    } else if (p.type !== 'Other' && p.response.status >= 400 && local(p.response.url)) t.failed.add(`${p.response.status} ${pathOf(p.response.url)}`)
   })
   page.on('Page.frameStartedLoading', (p) => { if (p.frameId === t.frameId) t.loaded = false })
   page.on('Page.frameStoppedLoading', (p) => { if (p.frameId === t.frameId) t.loaded = true })
+  page.on('Page.javascriptDialogOpening', (p) => {
+    if (p.type !== 'beforeunload') t.dialogs.push(`${p.type}: ${firstLine(p.message)}`)
+    page.send('Page.handleJavaScriptDialog', { accept: true, promptText: p.defaultPrompt ?? '' }).catch(() => {})
+  })
   page.on('Runtime.exceptionThrown', (p) => t.errors.push(firstLine(p.exceptionDetails.exception?.description ?? p.exceptionDetails.text)))
   page.on('Runtime.consoleAPICalled', (p) => {
     if (p.type === 'error') t.console.push(firstLine(p.args.map((a) => a.value ?? a.description ?? '').join(' ')))
@@ -117,84 +189,153 @@ export async function prepare(page, { clock, viewport, scheme, origin }) {
   return t
 }
 
-/** Wait until loaded, no request in flight and no DOM change for 300 ms. False after `max` ms. */
+/**
+ * Wait until loaded, no request in flight, no socket data, no DOM change for 300 ms and no
+ * timeout of at most 1 s pending. False after `max` ms; a page that keeps setting timeouts is
+ * then no longer waited for on later steps.
+ */
 export async function settle(page, t, max = 10_000) {
   const end = Date.now() + max
+  let timers = 0
   while (Date.now() < end) {
     await sleep(50)
     if (!t.loaded || t.inflight.size || Date.now() - t.lastNet < QUIET) continue
-    const quiet = await evaluate(page, `globalThis.${KEY}?.() ?? ${QUIET}`).catch(() => 0)
-    if (quiet >= QUIET) return true
+    const state = await evaluate(page, `(() => { const k = globalThis.${KEY}; return k ? [k.quiet(), k.timers()] : [${QUIET}, 0] })()`).catch(() => [0, 0])
+    timers = state[1]
+    if (state[0] >= QUIET && !timers) return true
   }
+  if (timers) await evaluate(page, `globalThis.${KEY}?.ignoreTimers()`).catch(() => {})
   return false
 }
 
-/** Accessibility tree nodes in document order, without ignored ones. */
+const prop = (n, name) => n.properties?.find((p) => p.name === name)?.value?.value
+
+/**
+ * Accessibility tree nodes in document order, without ignored ones. Same-origin frames are
+ * read too, where they sit, with a prefix that names the frame.
+ */
 async function axNodes(page) {
-  const { nodes } = await page.send('Accessibility.getFullAXTree')
-  const byId = new Map(nodes.map((n) => [n.nodeId, n]))
-  const out = []
-  const stack = nodes.filter((n) => !n.parentId || !byId.has(n.parentId)).reverse()
-  while (stack.length) {
-    const n = stack.pop()
-    if (!n.ignored) out.push(n)
-    for (const id of [...(n.childIds ?? [])].reverse()) if (byId.has(id)) stack.push(byId.get(id))
+  const { frameTree } = await page.send('Page.getFrameTree')
+  const owners = new Map()
+  const findOwners = async (tree) => {
+    for (const child of tree.childFrames ?? []) {
+      if (child.frame.securityOrigin !== frameTree.frame.securityOrigin) continue
+      try { owners.set((await page.send('DOM.getFrameOwner', { frameId: child.frame.id })).backendNodeId, child) } catch {}
+      await findOwners(child)
+    }
   }
-  const prop = (n, name) => n.properties?.find((p) => p.name === name)?.value?.value
-  return out.map((n) => ({
-    role: n.role?.value ?? '', name: String(n.name?.value ?? '').replace(/\s+/g, ' ').trim(), value: String(n.value?.value ?? ''),
-    id: n.backendDOMNodeId, level: prop(n, 'level'), url: prop(n, 'url'), checked: prop(n, 'checked'),
-    disabled: prop(n, 'disabled'), expanded: prop(n, 'expanded'), focused: prop(n, 'focused'),
-  }))
+  await findOwners(frameTree)
+  const out = []
+  const read = async (frameId, prefix) => {
+    const { nodes } = await page.send('Accessibility.getFullAXTree', frameId ? { frameId } : {})
+    const byId = new Map(nodes.map((n) => [n.nodeId, n]))
+    const stack = nodes.filter((n) => !n.parentId || !byId.has(n.parentId)).reverse()
+    while (stack.length) {
+      const n = stack.pop()
+      if (!n.ignored) {
+        out.push({
+          prefix, role: n.role?.value ?? '', name: clean(n.name?.value), value: raw(n.value?.value), description: clean(n.description?.value),
+          id: n.backendDOMNodeId, level: prop(n, 'level'), url: prop(n, 'url'), checked: prop(n, 'checked'), pressed: prop(n, 'pressed'),
+          selected: prop(n, 'selected'), disabled: prop(n, 'disabled'), required: prop(n, 'required'), readonly: prop(n, 'readonly'),
+          invalid: prop(n, 'invalid'), expanded: prop(n, 'expanded'), focused: prop(n, 'focused'),
+        })
+      }
+      const frame = n.role?.value === 'Iframe' && owners.get(n.backendDOMNodeId)
+      if (frame) await read(frame.frame.id, `${prefix}frame "${clean(n.name?.value) || clean(frame.frame.name)}" › `)
+      for (const id of [...(n.childIds ?? [])].reverse()) if (byId.has(id)) stack.push(byId.get(id))
+    }
+  }
+  await read(null, '')
+  return out
 }
+
+// Captured as controls, but a step only aims at them when it names the role.
+const ONLY_BY_ROLE = ['option', 'progressbar', 'meter']
 
 /** What a flow step can act on: controls and links, or everything with the role the step names. */
 export async function targets(page, role) {
   const nodes = (await axNodes(page)).map((n) => (n.role === 'StaticText' ? { ...n, role: 'text' } : n))
-  return nodes.filter((n) => (role ? n.role === role : CONTROLS.includes(n.role) || n.role === 'link'))
+  return nodes.filter((n) => (role ? n.role === role : (CONTROLS.includes(n.role) && !ONLY_BY_ROLE.includes(n.role)) || n.role === 'link'))
 }
 
-async function isPassword(page, id) {
+/** aria-current values by backendNodeId, read from the main document; the tree does not carry them. */
+async function ariaCurrent(page) {
+  const current = new Map()
   try {
-    const { node } = await page.send('DOM.describeNode', { backendNodeId: id })
+    const { root } = await page.send('DOM.getDocument', { depth: 0 })
+    const { nodeIds } = await page.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '[aria-current]:not([aria-current="false"])' })
+    for (const nodeId of nodeIds) {
+      const { node } = await page.send('DOM.describeNode', { nodeId })
+      const attrs = node.attributes ?? []
+      current.set(node.backendNodeId, clean(attrs[attrs.indexOf('aria-current') + 1]))
+    }
+  } catch {}
+  return current
+}
+
+/** Is this node a password field? Works in frames too. When in doubt, yes. */
+export async function isPassword(page, backendNodeId) {
+  try {
+    const { node } = await page.send('DOM.describeNode', { backendNodeId })
     const attrs = node.attributes ?? []
     for (let i = 0; i < attrs.length; i += 2) if (attrs[i] === 'type' && attrs[i + 1].toLowerCase() === 'password') return true
-  } catch {}
-  return false
+    return false
+  } catch {
+    return true
+  }
 }
 
-/** Everything compared for one screen, plus a PNG. Clears errors seen so far. */
+function states(n, current) {
+  const on = (v) => v === true || v === 'true'
+  let text = ''
+  if (n.checked !== undefined) text += on(n.checked) ? ' checked' : n.checked === 'mixed' ? ' mixed' : ' not checked'
+  if (n.pressed !== undefined) text += on(n.pressed) ? ' pressed' : n.pressed === 'mixed' ? ' mixed' : ' not pressed'
+  if (on(n.selected)) text += ' selected'
+  if (on(n.disabled)) text += ' disabled'
+  if (on(n.required)) text += ' required'
+  if (on(n.readonly)) text += ' read-only'
+  if (n.invalid !== undefined && n.invalid !== 'false' && n.invalid !== false) text += ' invalid'
+  if (n.expanded !== undefined) text += n.expanded ? ' expanded' : ' collapsed'
+  if (!n.prefix && current.has(n.id)) text += ` current="${current.get(n.id)}"`
+  if (n.description) text += ` description="${n.description}"`
+  return text
+}
+
+/** Everything compared for one screen, plus a PNG. Clears errors and dialogs seen so far. */
 export async function capture(page, t, origin) {
   const dom = await evaluate(page, `(${collect})()`)
-  const ax = await axNodes(page)
-  const strip = (s) => s.split(origin).join('')
-  const named = (n) => `${n.role} "${n.name}"`
+  const strip = stripper(origin)
+  // Names, descriptions and frame labels lose the app's own origin too, like text.
+  const ax = (await axNodes(page)).map((n) => ({ ...n, prefix: strip(n.prefix), name: strip(n.name), description: strip(n.description) }))
+  const current = await ariaCurrent(page)
+  const named = (n) => `${n.prefix}${n.role} "${n.name}"`
   const controls = []
   for (const n of ax.filter((n) => CONTROLS.includes(n.role))) {
-    let value = n.value
-    if (value && ['textbox', 'searchbox'].includes(n.role) && (await isPassword(page, n.id))) value = '(filled)'
-    let text = named(n) + (value ? ` = "${value}"` : '')
-    if (n.checked !== undefined) text += n.checked === 'true' || n.checked === true ? ' checked' : n.checked === 'mixed' ? ' mixed' : ' not checked'
-    if (n.disabled) text += ' disabled'
-    if (n.expanded !== undefined) text += n.expanded ? ' expanded' : ' collapsed'
-    controls.push(text)
+    const secret = n.value && ['textbox', 'searchbox'].includes(n.role) && (await isPassword(page, n.id))
+    const value = secret ? '(filled)' : strip(n.value)
+    controls.push(named(n) + (value ? ` = "${value}"` : '') + states(n, current))
   }
   const focused = ax.find((n) => n.focused && n.role !== 'RootWebArea')
-  const { data } = await page.send('Page.captureScreenshot', { format: 'png' })
-  const taken = { errors: [...new Set(t.errors.map(strip))], console: [...new Set(t.console.map(strip))], requests: [...t.failed].sort() }
-  t.errors.length = 0
-  t.console.length = 0
+  const { data } = await page.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true })
+  const once = (list) => [...new Set(list.map(strip))]
+  const taken = { errors: once(t.errors), console: once(t.console), requests: [...t.failed].sort() }
+  const dialogs = t.dialogs.map(strip) // two alerts are two lines
+  for (const list of [t.errors, t.console, t.dialogs]) list.length = 0
   t.failed.clear()
   return {
     capture: {
-      status: t.status === null ? '' : String(t.status),
-      path: dom.path, title: dom.title, lang: dom.lang, description: dom.description, canonical: dom.canonical,
-      text: dom.lines,
-      headings: ax.filter((n) => n.role === 'heading').map((n) => `h${n.level ?? '?'} "${n.name}"`),
-      links: ax.filter((n) => n.role === 'link').map((n) => `"${n.name}" → ${n.url ? strip(String(n.url)) || '/' : '(no href)'}`),
+      // A client-side move to another path never asked the server for it.
+      status: t.status === null || dom.pathname !== t.docPath ? '' : String(t.status),
+      // Another origin, even the original's, is shown in full.
+      path: dom.origin === origin ? dom.path : clean(dom.origin + dom.path),
+      title: strip(dom.title), lang: dom.lang, description: strip(dom.description), canonical: dom.canonical,
+      text: dom.lines.map(strip),
+      headings: ax.filter((n) => n.role === 'heading').map((n) => `${n.prefix}h${n.level ?? '?'} "${n.name}"`),
+      links: ax.filter((n) => n.role === 'link').map((n) => `${n.prefix}"${n.name}" → ${n.url ? strip(clean(n.url)) || '/' : '(no href)'}${states(n, current)}`),
       controls,
-      images: dom.images,
-      dialogs: ax.filter((n) => n.role === 'dialog' || n.role === 'alertdialog').map(named),
+      images: dom.images.map(strip),
+      frames: dom.frames,
+      dialogs: [...ax.filter((n) => n.role === 'dialog' || n.role === 'alertdialog').map(named), ...dialogs],
       ...taken,
       overflow: dom.overflow ? 'yes' : 'no',
       focus: focused ? named(focused) : '',

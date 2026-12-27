@@ -226,6 +226,16 @@ describe('record, check and differences in headless Chrome', { skip: skipChrome 
     assert.match(r.content[0].text, /The port behaves like the recording/)
   })
 
+  // Finding 8: a check of one route is never reported as a full pass.
+  test('a check with only says what was checked', async () => {
+    const r = await c.call('check', { dir, only: '/about' })
+    assert.equal(r.isError, false, r.content[0].text)
+    assert.equal(r.structuredContent.passed, true)
+    assert.equal(r.structuredContent.only, '/about')
+    assert.match(r.content[0].text, /Only \/about was checked/)
+    assert.doesNotMatch(r.content[0].text, /^The port behaves like the recording\.$/m)
+  })
+
   test('a usage error is an error result', async () => {
     const r = await c.call('check', { dir, url: original.url })
     assert.equal(r.isError, true)

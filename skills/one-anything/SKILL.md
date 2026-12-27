@@ -28,9 +28,11 @@ Without the MCP server, run `node <checkout>/bin/one-anything.js <command> -C <d
    - keyboard use: Tab to controls, Enter and Space on them, Escape on dialogs, typing without clicking first;
    - direct addresses: open deep links, filters and dynamic ids straight from `open`, not only by clicking;
    - a missing page: one route that does not exist, to compare the 404.
-3. **Serve the original** at the root of a URL, then call `record`. A step that fails on the
-   original stops the recording: fix the flow (the target name, a missing `hover`), not the app.
-   Fields that differ between its two runs are listed as unstable and not judged; tell the user.
+3. **Serve the original** at the root of a URL, then call `record`. A step that fails in either of
+   its two runs stops the recording: fix the flow (the target name, a missing `hover`), not the app.
+   So does a status, path or step result that differs between the runs: reset the app's server
+   state between runs or add a `wait`. Lines that differ between the runs are listed as unstable
+   and not judged; tell the user.
 4. **Port one route at a time**, following One's own docs (upgrade.md, routing.md) for the One
    version `scan` names. Run `one check` in the port for portability problems after each route.
 5. **Serve the port** on another URL and call `check` (use `only` for the route you just ported
@@ -72,17 +74,21 @@ An `accept` entry is `{ "where", "what", "was", "now", "why" }` and must match a
 | `hover <target>` | move the pointer there, for controls shown only on hover |
 | `type <target> = <text>` | focus a field and type; spaces after `= ` are typed too |
 | `press <key>` | Enter, Tab, Escape, Backspace, Delete, Space, arrows, Home, End, PageUp, PageDown or one character |
-| `wait 500ms`, `wait 2s` | wait, at most 30 s; prefer none, each step already waits until the page settles |
+| `wait 500ms`, `wait 2s` | wait, at most 30 s; prefer none, each step already waits until the page settles (timeouts up to 1 s included); add one for updates driven by longer timers or intervals |
 
 A target is the accessible name people see: `Add`, `"Add note"`, or a role and a name:
 `button "Add"`, `checkbox "Buy milk"`, `link "About"`. `text "Buy milk"` finds plain text.
 A missing or ambiguous target fails the step and lists the names on screen: pick one of those.
+A pointer step on a target that something else covers (a cookie banner, a sticky bar) fails and
+names what covers it: add a step that closes it first.
+Text typed into a password field is shown as `(secret)` everywhere; other secrets are not masked,
+so use test accounts only.
 
 ## Reading differences
 
 Each difference is `where` (route, or `flow › n. step`), viewport, scheme, `what`, `was` (original)
 and `now` (port); `null` means the line is missing on that side. Fields: `status`, `path`, `step`,
-`text`, `headings`, `links`, `controls`, `images`, `dialogs`, `errors`, `console`, `requests`,
+`text`, `headings`, `links`, `controls`, `images`, `frames`, `dialogs`, `errors`, `console`, `requests`,
 `title`, `lang`, `description`, `canonical`, `overflow`, `focus`, `settled`, `screen`.
 Fix the first different step of a flow first: later steps often follow from it.
 `step` on the port means a step failed there, usually a target the port names differently or lacks.
@@ -105,4 +111,6 @@ Fix the first different step of a flow first: later steps often follow from it.
 Say this in your final report: only listed routes and flows were played; native targets (iOS,
 Android) were not run; looks (colours, fonts, spacing, layout) were not compared, so ask the user
 to look at `one-anything report`; speed was not measured; server state, logins and data not set
-up the same way for both apps were not covered; fields unstable on the original were not judged.
+up the same way for both apps were not covered; lines and fields unstable on the original were not
+judged (the check counts those screens as "not judged", never as "the same"); a check with `only`
+covered that route or flow alone.
