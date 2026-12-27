@@ -1,0 +1,119 @@
+{
+  "note": "Written by one-anything record. Do not edit this folder by hand: record again instead.",
+  "config": {
+    "routes": [
+      "/",
+      "/about",
+      "/note/1",
+      "/note/2",
+      "/note/99",
+      "/missing"
+    ],
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "schemes": [
+      "light"
+    ],
+    "clock": "2026-01-01T00:00:00Z",
+    "flows": {
+      "add a note": [
+        "open /",
+        "type New note = Water the plants",
+        "click Add",
+        "click \"Done: Water the plants\""
+      ],
+      "add with the keyboard": [
+        "open /",
+        "type New note = Water the plants",
+        "press Enter"
+      ],
+      "finish a note, come back": [
+        "open /",
+        "click \"Done: Buy milk\"",
+        "click link \"Buy milk\"",
+        "click \"All notes\""
+      ],
+      "copy a note": [
+        "open /note/1",
+        "click \"Copy text\""
+      ],
+      "to About and back": [
+        "open /",
+        "click About",
+        "click \"All notes\""
+      ],
+      "open a new note, then its address": [
+        "open /",
+        "type New note = Water the plants",
+        "click Add",
+        "click link \"Water the plants\"",
+        "open /note/3"
+      ]
+    }
+  },
+  "files": {
+    "shots/0001.png": "afcdf664ff73d84521dc514da5e9176f6b2f7c185e330988876304601a182202",
+    "shots/0002.png": "0200756394318db75e095dce0c132801e89b12a0ebbe1c5d0d7ca930ea691857",
+    "shots/0003.png": "00e9e2f7c46d33722fb9553d94569da6f810e1461afaef89ca5dec723bc36688",
+    "shots/0004.png": "7db68309f7821e182626c6436cd9aed0f2df024c910a70ffa2dbdda3c882a3ad",
+    "shots/0005.png": "f8c78758b983ef3e28d7a93820e0bfc147264fa1a2bc2437e8687c52f64d52da",
+    "shots/0006.png": "bd2538bb028fb1295f0f9d8a5b1c3df0bc97082ffa762501dd95851a75437c8a",
+    "shots/0007.png": "d6f0630208618b4252fa14c51e4ef86c43aea4d4f34b7eaabff94c8987bf617a",
+    "shots/0008.png": "0a1685fe43bf2d6eb46f40a7fb6006373130cf6755b2ba162ac50b6787dfc849",
+    "shots/0009.png": "bcc1d2959abc66d1fdf731e8dad11f7fe56062629601b928974cddf863b8f178",
+    "shots/0010.png": "feb7651f2b26ce890ff81f2a8ee9b8d74467765c16e8952ed89cdc6847803f98",
+    "shots/0011.png": "9014fc93d5994bb826689f627a1f19acebcc7f42347b68c7e11350cd66ab4afe",
+    "shots/0012.png": "135b2e9b16e35b80fc5ab528353833590eb36662739065e37943b934f4aa7a8d",
+    "shots/0013.png": "afcdf664ff73d84521dc514da5e9176f6b2f7c185e330988876304601a182202",
+    "shots/0014.png": "bf22c1218cb5859a619f700aa4a74fda85b8409e31c678359fdd41707faf4533",
+    "shots/0015.png": "a8326e319484212715cff63435415d69813809834b3fcb5fb25cc7a2915ad2b4",
+    "shots/0016.png": "2a0d593ca015ef44eaf7d4edaa79051780132ff9411d71f4c3b8e2923529bc31",
+    "shots/0017.png": "0200756394318db75e095dce0c132801e89b12a0ebbe1c5d0d7ca930ea691857",
+    "shots/0018.png": "3354f3c4e135c1c1dc7a5ecaec7d2004454e10395c8a9655d1104097fcdfa5c2",
+    "shots/0019.png": "fcc575226354a352faa53a19af660023e63d090f20e63a0a2ae16a9653af4d00",
+    "shots/0020.png": "c6ee224189f9b803051ad5530c645eb1f0c0c6459d7329fa3a55d45ad54365a5",
+    "shots/0021.png": "afcdf664ff73d84521dc514da5e9176f6b2f7c185e330988876304601a182202",
+    "shots/0022.png": "bf22c1218cb5859a619f700aa4a74fda85b8409e31c678359fdd41707faf4533",
+    "shots/0023.png": "a8326e319484212715cff63435415d69813809834b3fcb5fb25cc7a2915ad2b4",
+    "shots/0024.png": "0200756394318db75e095dce0c132801e89b12a0ebbe1c5d0d7ca930ea691857",
+    "shots/0025.png": "3354f3c4e135c1c1dc7a5ecaec7d2004454e10395c8a9655d1104097fcdfa5c2",
+    "shots/0026.png": "fcc575226354a352faa53a19af660023e63d090f20e63a0a2ae16a9653af4d00",
+    "shots/0027.png": "afcdf664ff73d84521dc514da5e9176f6b2f7c185e330988876304601a182202",
+    "shots/0028.png": "b6ea0149e7452b5e666c1223c0dbd814f3805cec789305844a40faa7c970bafc",
+    "shots/0029.png": "7cba7c26ea23e2a602cb2be10ec1f74183f95fd7cd1112e0012641583096a753",
+    "shots/0030.png": "b6ea0149e7452b5e666c1223c0dbd814f3805cec789305844a40faa7c970bafc",
+    "shots/0031.png": "0200756394318db75e095dce0c132801e89b12a0ebbe1c5d0d7ca930ea691857",
+    "shots/0032.png": "fc09230232d199d9f2b140841d3017b4c00d7de1f22b8818dbc90c6083e1db3d",
+    "shots/0033.png": "24c22d6bd532a49c4852097db5ebb468d6233bbac7fefdaaa55a011a02c54f31",
+    "shots/0034.png": "fc09230232d199d9f2b140841d3017b4c00d7de1f22b8818dbc90c6083e1db3d",
+    "shots/0035.png": "f8c78758b983ef3e28d7a93820e0bfc147264fa1a2bc2437e8687c52f64d52da",
+    "shots/0036.png": "0067f9377029fbad7287a81258422a74e22436aac87c420891a0be652d0584b3",
+    "shots/0037.png": "bd2538bb028fb1295f0f9d8a5b1c3df0bc97082ffa762501dd95851a75437c8a",
+    "shots/0038.png": "be437fcd858ae67fe375daa6b51ffa9e507788c9e9bbe495fd7e1593dcdfa9b3",
+    "shots/0039.png": "afcdf664ff73d84521dc514da5e9176f6b2f7c185e330988876304601a182202",
+    "shots/0040.png": "00e9e2f7c46d33722fb9553d94569da6f810e1461afaef89ca5dec723bc36688",
+    "shots/0041.png": "afcdf664ff73d84521dc514da5e9176f6b2f7c185e330988876304601a182202",
+    "shots/0042.png": "0200756394318db75e095dce0c132801e89b12a0ebbe1c5d0d7ca930ea691857",
+    "shots/0043.png": "7db68309f7821e182626c6436cd9aed0f2df024c910a70ffa2dbdda3c882a3ad",
+    "shots/0044.png": "0200756394318db75e095dce0c132801e89b12a0ebbe1c5d0d7ca930ea691857",
+    "shots/0045.png": "afcdf664ff73d84521dc514da5e9176f6b2f7c185e330988876304601a182202",
+    "shots/0046.png": "bf22c1218cb5859a619f700aa4a74fda85b8409e31c678359fdd41707faf4533",
+    "shots/0047.png": "a8326e319484212715cff63435415d69813809834b3fcb5fb25cc7a2915ad2b4",
+    "shots/0048.png": "399132c716225a7427c183e0950e0888dd88f0b2b9ae242fc3de9476012cef91",
+    "shots/0049.png": "399132c716225a7427c183e0950e0888dd88f0b2b9ae242fc3de9476012cef91",
+    "shots/0050.png": "0200756394318db75e095dce0c132801e89b12a0ebbe1c5d0d7ca930ea691857",
+    "shots/0051.png": "3354f3c4e135c1c1dc7a5ecaec7d2004454e10395c8a9655d1104097fcdfa5c2",
+    "shots/0052.png": "fcc575226354a352faa53a19af660023e63d090f20e63a0a2ae16a9653af4d00",
+    "shots/0053.png": "8f30cb3e57c6ac1acf53d802031df6f592d800b3c57e89a2be525c533b601164",
+    "shots/0054.png": "8f30cb3e57c6ac1acf53d802031df6f592d800b3c57e89a2be525c533b601164",
+    "recording.json": "1f2f07964ef4c8f5b5de503b249afeaff828ad5b5fb3f61ba8e0d9bc5ed2dfb0"
+  }
+}

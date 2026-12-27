@@ -3,10 +3,6 @@ import { useState } from 'react'
 import { useNotes } from '../../lib/notes'
 import { button, link, page, text, title } from '../../lib/styles'
 
-export function generateStaticParams() {
-  return [{ id: '1' }, { id: '2' }]
-}
-
 export default function NoteScreen() {
   const { id } = useParams<{ id: string }>()
   const { notes } = useNotes()

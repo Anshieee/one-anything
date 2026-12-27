@@ -40,6 +40,8 @@ export default function Home() {
         style={row}
         onSubmit={(event) => {
           event.preventDefault()
+          // Enter leaves the field, as React Native's TextInput does.
+          if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur()
           add()
         }}
       >

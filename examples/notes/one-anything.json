@@ -1,0 +1,47 @@
+{
+  "original": "http://localhost:4379",
+  "port": "http://localhost:4378",
+  "routes": [
+    "/",
+    "/about",
+    "/note/1",
+    "/note/2",
+    "/note/99",
+    "/missing"
+  ],
+  "flows": {
+    "add a note": [
+      "open /",
+      "type New note = Water the plants",
+      "click Add",
+      "click \"Done: Water the plants\""
+    ],
+    "add with the keyboard": [
+      "open /",
+      "type New note = Water the plants",
+      "press Enter"
+    ],
+    "finish a note, come back": [
+      "open /",
+      "click \"Done: Buy milk\"",
+      "click link \"Buy milk\"",
+      "click \"All notes\""
+    ],
+    "copy a note": [
+      "open /note/1",
+      "click \"Copy text\""
+    ],
+    "to About and back": [
+      "open /",
+      "click About",
+      "click \"All notes\""
+    ],
+    "open a new note, then its address": [
+      "open /",
+      "type New note = Water the plants",
+      "click Add",
+      "click link \"Water the plants\"",
+      "open /note/3"
+    ]
+  }
+}

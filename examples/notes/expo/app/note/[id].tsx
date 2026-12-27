@@ -5,10 +5,6 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useNotes } from '@/lib/notes'
 
-export function generateStaticParams() {
-  return [{ id: '1' }, { id: '2' }]
-}
-
 export default function NoteScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const { notes } = useNotes()

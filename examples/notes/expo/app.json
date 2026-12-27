@@ -3,7 +3,7 @@
     "name": "Notes",
     "slug": "notes",
     "scheme": "notes",
-    "web": { "bundler": "metro", "output": "static" },
+    "web": { "bundler": "metro", "output": "server" },
     "plugins": ["expo-router"]
   }
 }

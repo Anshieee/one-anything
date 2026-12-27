@@ -1,0 +1,2334 @@
+{
+  "version": 1,
+  "original": "http://localhost:4379",
+  "clock": "2026-01-01T00:00:00Z",
+  "screens": [
+    {
+      "source": "/",
+      "where": "/",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0001.png"
+    },
+    {
+      "source": "/",
+      "where": "/",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0002.png"
+    },
+    {
+      "source": "/about",
+      "where": "/about",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/about",
+        "title": "About Notes",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "About",
+          "Notes stay on this device.",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"About\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0003.png"
+    },
+    {
+      "source": "/about",
+      "where": "/about",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/about",
+        "title": "About Notes",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "About",
+          "Notes stay on this device.",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"About\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0004.png"
+    },
+    {
+      "source": "/note/1",
+      "where": "/note/1",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/1",
+        "title": "Note 1",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Buy milk",
+          "Not done yet",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Buy milk\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0005.png"
+    },
+    {
+      "source": "/note/1",
+      "where": "/note/1",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/1",
+        "title": "Note 1",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Buy milk",
+          "Not done yet",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Buy milk\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0006.png"
+    },
+    {
+      "source": "/note/2",
+      "where": "/note/2",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/2",
+        "title": "Note 2",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Call the bank",
+          "Done",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Call the bank\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0007.png"
+    },
+    {
+      "source": "/note/2",
+      "where": "/note/2",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/2",
+        "title": "Note 2",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Call the bank",
+          "Done",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Call the bank\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0008.png"
+    },
+    {
+      "source": "/note/99",
+      "where": "/note/99",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/99",
+        "title": "Note 99",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "No such note",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"No such note\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0009.png"
+    },
+    {
+      "source": "/note/99",
+      "where": "/note/99",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/99",
+        "title": "Note 99",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "No such note",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"No such note\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0010.png"
+    },
+    {
+      "source": "/missing",
+      "where": "/missing",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "404",
+        "path": "/missing",
+        "title": "Not found",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Nothing here",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Nothing here\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0011.png"
+    },
+    {
+      "source": "/missing",
+      "where": "/missing",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "404",
+        "path": "/missing",
+        "title": "Not found",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Nothing here",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Nothing here\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0012.png"
+    },
+    {
+      "source": "add a note",
+      "where": "add a note › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0013.png"
+    },
+    {
+      "source": "add a note",
+      "where": "add a note › 2. type New note = Water the plants",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\" = \"Water the plants\"",
+          "button \"Add\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New note\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0014.png"
+    },
+    {
+      "source": "add a note",
+      "where": "add a note › 3. click Add",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "2 things left",
+          "Buy milk",
+          "Call the bank",
+          "Water the plants",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"Water the plants\" → /note/3",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "checkbox \"Done: Water the plants\" not checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0015.png"
+    },
+    {
+      "source": "add a note",
+      "where": "add a note › 4. click \"Done: Water the plants\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Water the plants",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"Water the plants\" → /note/3",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "checkbox \"Done: Water the plants\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"Done: Water the plants\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0016.png"
+    },
+    {
+      "source": "add a note",
+      "where": "add a note › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0017.png"
+    },
+    {
+      "source": "add a note",
+      "where": "add a note › 2. type New note = Water the plants",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\" = \"Water the plants\"",
+          "button \"Add\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New note\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0018.png"
+    },
+    {
+      "source": "add a note",
+      "where": "add a note › 3. click Add",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "2 things left",
+          "Buy milk",
+          "Call the bank",
+          "Water the plants",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"Water the plants\" → /note/3",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "checkbox \"Done: Water the plants\" not checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0019.png"
+    },
+    {
+      "source": "add a note",
+      "where": "add a note › 4. click \"Done: Water the plants\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Water the plants",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"Water the plants\" → /note/3",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "checkbox \"Done: Water the plants\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"Done: Water the plants\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0020.png"
+    },
+    {
+      "source": "add with the keyboard",
+      "where": "add with the keyboard › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0021.png"
+    },
+    {
+      "source": "add with the keyboard",
+      "where": "add with the keyboard › 2. type New note = Water the plants",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\" = \"Water the plants\"",
+          "button \"Add\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New note\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0022.png"
+    },
+    {
+      "source": "add with the keyboard",
+      "where": "add with the keyboard › 3. press Enter",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "2 things left",
+          "Buy milk",
+          "Call the bank",
+          "Water the plants",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"Water the plants\" → /note/3",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "checkbox \"Done: Water the plants\" not checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0023.png"
+    },
+    {
+      "source": "add with the keyboard",
+      "where": "add with the keyboard › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0024.png"
+    },
+    {
+      "source": "add with the keyboard",
+      "where": "add with the keyboard › 2. type New note = Water the plants",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\" = \"Water the plants\"",
+          "button \"Add\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New note\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0025.png"
+    },
+    {
+      "source": "add with the keyboard",
+      "where": "add with the keyboard › 3. press Enter",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "2 things left",
+          "Buy milk",
+          "Call the bank",
+          "Water the plants",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"Water the plants\" → /note/3",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "checkbox \"Done: Water the plants\" not checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0026.png"
+    },
+    {
+      "source": "finish a note, come back",
+      "where": "finish a note, come back › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0027.png"
+    },
+    {
+      "source": "finish a note, come back",
+      "where": "finish a note, come back › 2. click \"Done: Buy milk\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "0 things left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"Done: Buy milk\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0028.png"
+    },
+    {
+      "source": "finish a note, come back",
+      "where": "finish a note, come back › 3. click link \"Buy milk\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/1",
+        "title": "Note 1",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Buy milk",
+          "Done",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Buy milk\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0029.png"
+    },
+    {
+      "source": "finish a note, come back",
+      "where": "finish a note, come back › 4. click \"All notes\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "0 things left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0030.png"
+    },
+    {
+      "source": "finish a note, come back",
+      "where": "finish a note, come back › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0031.png"
+    },
+    {
+      "source": "finish a note, come back",
+      "where": "finish a note, come back › 2. click \"Done: Buy milk\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "0 things left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "checkbox \"Done: Buy milk\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0032.png"
+    },
+    {
+      "source": "finish a note, come back",
+      "where": "finish a note, come back › 3. click link \"Buy milk\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/1",
+        "title": "Note 1",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Buy milk",
+          "Done",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Buy milk\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0033.png"
+    },
+    {
+      "source": "finish a note, come back",
+      "where": "finish a note, come back › 4. click \"All notes\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "0 things left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0034.png"
+    },
+    {
+      "source": "copy a note",
+      "where": "copy a note › 1. open /note/1",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/1",
+        "title": "Note 1",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Buy milk",
+          "Not done yet",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Buy milk\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0035.png"
+    },
+    {
+      "source": "copy a note",
+      "where": "copy a note › 2. click \"Copy text\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/1",
+        "title": "Note 1",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Buy milk",
+          "Not done yet",
+          "Copied",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Buy milk\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copied\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "button \"Copied\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0036.png"
+    },
+    {
+      "source": "copy a note",
+      "where": "copy a note › 1. open /note/1",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/1",
+        "title": "Note 1",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Buy milk",
+          "Not done yet",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Buy milk\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0037.png"
+    },
+    {
+      "source": "copy a note",
+      "where": "copy a note › 2. click \"Copy text\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/1",
+        "title": "Note 1",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Buy milk",
+          "Not done yet",
+          "Copied",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Buy milk\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copied\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "button \"Copied\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0038.png"
+    },
+    {
+      "source": "to About and back",
+      "where": "to About and back › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0039.png"
+    },
+    {
+      "source": "to About and back",
+      "where": "to About and back › 2. click About",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/about",
+        "title": "About Notes",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "About",
+          "Notes stay on this device.",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"About\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0040.png"
+    },
+    {
+      "source": "to About and back",
+      "where": "to About and back › 3. click \"All notes\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0041.png"
+    },
+    {
+      "source": "to About and back",
+      "where": "to About and back › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0042.png"
+    },
+    {
+      "source": "to About and back",
+      "where": "to About and back › 2. click About",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/about",
+        "title": "About Notes",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "About",
+          "Notes stay on this device.",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"About\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0043.png"
+    },
+    {
+      "source": "to About and back",
+      "where": "to About and back › 3. click \"All notes\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0044.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 1. open /",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0045.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 2. type New note = Water the plants",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\" = \"Water the plants\"",
+          "button \"Add\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New note\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0046.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 3. click Add",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "2 things left",
+          "Buy milk",
+          "Call the bank",
+          "Water the plants",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"Water the plants\" → /note/3",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "checkbox \"Done: Water the plants\" not checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0047.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 4. click link \"Water the plants\"",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/3",
+        "title": "Note 3",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Water the plants",
+          "Not done yet",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Water the plants\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0048.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 5. open /note/3",
+      "viewport": "390x844",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/3",
+        "title": "Note 3",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Water the plants",
+          "Not done yet",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Water the plants\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0049.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 1. open /",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0050.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 2. type New note = Water the plants",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "1 thing left",
+          "Buy milk",
+          "Call the bank",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "textbox \"New note\" = \"Water the plants\"",
+          "button \"Add\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "textbox \"New note\"",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0051.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 3. click Add",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/",
+        "title": "Notes",
+        "lang": "en",
+        "description": "A short list of things to do.",
+        "canonical": "",
+        "text": [
+          "Notes",
+          "2 things left",
+          "Buy milk",
+          "Call the bank",
+          "Water the plants",
+          "Add",
+          "About"
+        ],
+        "headings": [
+          "h1 \"Notes\""
+        ],
+        "links": [
+          "\"Buy milk\" → /note/1",
+          "\"Call the bank\" → /note/2",
+          "\"Water the plants\" → /note/3",
+          "\"About\" → /about"
+        ],
+        "controls": [
+          "checkbox \"Done: Buy milk\" not checked",
+          "checkbox \"Done: Call the bank\" checked",
+          "checkbox \"Done: Water the plants\" not checked",
+          "textbox \"New note\"",
+          "button \"Add\" disabled"
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0052.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 4. click link \"Water the plants\"",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/3",
+        "title": "Note 3",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Water the plants",
+          "Not done yet",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Water the plants\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0053.png"
+    },
+    {
+      "source": "open a new note, then its address",
+      "where": "open a new note, then its address › 5. open /note/3",
+      "viewport": "1024x768",
+      "scheme": "light",
+      "capture": {
+        "status": "200",
+        "path": "/note/3",
+        "title": "Note 3",
+        "lang": "en",
+        "description": "",
+        "canonical": "",
+        "text": [
+          "Water the plants",
+          "Not done yet",
+          "Copy text",
+          "All notes"
+        ],
+        "headings": [
+          "h1 \"Water the plants\""
+        ],
+        "links": [
+          "\"All notes\" → /"
+        ],
+        "controls": [
+          "button \"Copy text\""
+        ],
+        "images": [],
+        "dialogs": [],
+        "errors": [],
+        "console": [],
+        "requests": [],
+        "overflow": "no",
+        "focus": "",
+        "step": "",
+        "settled": "yes"
+      },
+      "shot": "shots/0054.png"
+    }
+  ],
+  "unstable": []
+}
