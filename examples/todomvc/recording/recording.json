@@ -1,7 +1,13 @@
 {
-  "version": 1,
+  "version": 2,
   "original": "http://localhost:4381",
   "clock": "2026-01-01T00:00:00Z",
+  "madeWith": {
+    "browser": "Chrome/159.0.8154.113",
+    "platform": "darwin arm64",
+    "tool": "0.1.0"
+  },
+  "secrets": [],
   "screens": [
     {
       "source": "/",
@@ -31,6 +37,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -72,6 +79,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -113,6 +121,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -154,6 +163,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -195,6 +205,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -236,6 +247,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -277,6 +289,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -318,6 +331,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -366,6 +380,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -414,6 +429,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -464,6 +480,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -503,6 +520,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -544,6 +562,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -592,6 +611,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -640,6 +660,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -690,6 +711,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -729,6 +751,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -770,6 +793,7 @@
           "textbox \"New Todo Input\" = \"   \""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -809,6 +833,7 @@
           "textbox \"New Todo Input\" = \"   \""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -848,6 +873,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -889,6 +915,7 @@
           "textbox \"New Todo Input\" = \"   \""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -928,6 +955,7 @@
           "textbox \"New Todo Input\" = \"   \""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -967,6 +995,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1008,6 +1037,7 @@
           "textbox \"New Todo Input\" = \"a\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1056,6 +1086,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1095,6 +1126,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1136,6 +1168,7 @@
           "textbox \"New Todo Input\" = \"a\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1184,6 +1217,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1223,6 +1257,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1264,6 +1299,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1312,6 +1348,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1360,6 +1397,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1408,6 +1446,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1458,6 +1497,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1506,6 +1546,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1557,6 +1598,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1607,6 +1649,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1646,6 +1689,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1687,6 +1731,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1735,6 +1780,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1783,6 +1829,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1831,6 +1878,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1881,6 +1929,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1929,6 +1978,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1980,6 +2030,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2030,6 +2081,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2069,6 +2121,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2110,6 +2163,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2158,6 +2212,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2206,6 +2261,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2256,6 +2312,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2308,6 +2365,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2358,6 +2416,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2410,6 +2469,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2449,6 +2509,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2488,6 +2549,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2529,6 +2591,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2577,6 +2640,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2625,6 +2689,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2675,6 +2740,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2727,6 +2793,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2777,6 +2844,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2829,6 +2897,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2868,6 +2937,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2907,6 +2977,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2948,6 +3019,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2996,6 +3068,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3044,6 +3117,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3092,6 +3166,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3143,6 +3218,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3182,6 +3258,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3223,6 +3300,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3271,6 +3349,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3319,6 +3398,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3367,6 +3447,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3418,6 +3499,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3457,6 +3539,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3498,6 +3581,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3544,6 +3628,7 @@
           "checkbox \"❯ Toggle All Input\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3593,6 +3678,7 @@
           "button \"Delete todo\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3632,6 +3718,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3673,6 +3760,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3719,6 +3807,7 @@
           "checkbox \"❯ Toggle All Input\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3768,6 +3857,7 @@
           "button \"Delete todo\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3807,6 +3897,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3848,6 +3939,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3896,6 +3988,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3944,6 +4037,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -3992,6 +4086,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4040,6 +4135,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4088,6 +4184,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4127,6 +4224,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4168,6 +4266,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4216,6 +4315,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4264,6 +4364,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4312,6 +4413,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4360,6 +4462,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4408,6 +4511,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4447,6 +4551,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4488,6 +4593,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4536,6 +4642,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4583,6 +4690,7 @@
           "textbox \"Edit todo\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4630,6 +4738,7 @@
           "textbox \"Edit todo\" = \"Buy milk, 2 bottles\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4679,6 +4788,7 @@
           "button \"Delete todo\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4718,6 +4828,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4759,6 +4870,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4807,6 +4919,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4854,6 +4967,7 @@
           "textbox \"Edit todo\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4901,6 +5015,7 @@
           "textbox \"Edit todo\" = \"Buy milk, 2 bottles\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4950,6 +5065,7 @@
           "button \"Delete todo\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -4989,6 +5105,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5030,6 +5147,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5078,6 +5196,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5127,6 +5246,7 @@
           "button \"Delete todo\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5166,6 +5286,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5205,6 +5326,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5246,6 +5368,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5294,6 +5417,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5343,6 +5467,7 @@
           "button \"Delete todo\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5382,6 +5507,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5421,6 +5547,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5462,6 +5589,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5510,6 +5638,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5558,6 +5687,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5608,6 +5738,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5658,6 +5789,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5708,6 +5840,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5760,6 +5893,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5812,6 +5946,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5851,6 +5986,7 @@
           "textbox \"New Todo Input\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5892,6 +6028,7 @@
           "textbox \"New Todo Input\" = \"Buy milk\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5940,6 +6077,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -5988,6 +6126,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -6038,6 +6177,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -6088,6 +6228,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -6138,6 +6279,7 @@
           "checkbox \"\" not checked"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -6190,6 +6332,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -6242,6 +6385,7 @@
           "button \"Clear completed\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],

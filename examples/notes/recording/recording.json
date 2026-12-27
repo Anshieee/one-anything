@@ -1,7 +1,13 @@
 {
-  "version": 1,
+  "version": 2,
   "original": "http://localhost:4379",
   "clock": "2026-01-01T00:00:00Z",
+  "madeWith": {
+    "browser": "Chrome/159.0.8154.113",
+    "platform": "darwin arm64",
+    "tool": "0.1.0"
+  },
+  "secrets": [],
   "screens": [
     {
       "source": "/",
@@ -38,6 +44,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -84,6 +91,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -120,6 +128,7 @@
         ],
         "controls": [],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -156,6 +165,7 @@
         ],
         "controls": [],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -195,6 +205,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -234,6 +245,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -273,6 +285,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -312,6 +325,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -347,6 +361,7 @@
         ],
         "controls": [],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -382,6 +397,7 @@
         ],
         "controls": [],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -417,6 +433,7 @@
         ],
         "controls": [],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -452,6 +469,7 @@
         ],
         "controls": [],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -498,6 +516,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -544,6 +563,7 @@
           "button \"Add\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -593,6 +613,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -642,6 +663,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -688,6 +710,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -734,6 +757,7 @@
           "button \"Add\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -783,6 +807,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -832,6 +857,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -878,6 +904,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -924,6 +951,7 @@
           "button \"Add\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -973,6 +1001,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1019,6 +1048,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1065,6 +1095,7 @@
           "button \"Add\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1114,6 +1145,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1160,6 +1192,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1206,6 +1239,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1223,7 +1257,7 @@
       "viewport": "390x844",
       "scheme": "light",
       "capture": {
-        "status": "200",
+        "status": "",
         "path": "/note/1",
         "title": "Note 1",
         "lang": "en",
@@ -1245,6 +1279,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1291,6 +1326,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1337,6 +1373,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1383,6 +1420,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1400,7 +1438,7 @@
       "viewport": "1024x768",
       "scheme": "light",
       "capture": {
-        "status": "200",
+        "status": "",
         "path": "/note/1",
         "title": "Note 1",
         "lang": "en",
@@ -1422,6 +1460,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1468,6 +1507,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1507,6 +1547,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1546,6 +1587,7 @@
           "button \"Copied\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1585,6 +1627,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1624,6 +1667,7 @@
           "button \"Copied\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1670,6 +1714,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1687,7 +1732,7 @@
       "viewport": "390x844",
       "scheme": "light",
       "capture": {
-        "status": "200",
+        "status": "",
         "path": "/about",
         "title": "About Notes",
         "lang": "en",
@@ -1706,6 +1751,7 @@
         ],
         "controls": [],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1752,6 +1798,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1798,6 +1845,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1815,7 +1863,7 @@
       "viewport": "1024x768",
       "scheme": "light",
       "capture": {
-        "status": "200",
+        "status": "",
         "path": "/about",
         "title": "About Notes",
         "lang": "en",
@@ -1834,6 +1882,7 @@
         ],
         "controls": [],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1880,6 +1929,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1926,6 +1976,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -1972,6 +2023,7 @@
           "button \"Add\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2021,6 +2073,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2038,7 +2091,7 @@
       "viewport": "390x844",
       "scheme": "light",
       "capture": {
-        "status": "200",
+        "status": "",
         "path": "/note/3",
         "title": "Note 3",
         "lang": "en",
@@ -2060,6 +2113,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2099,6 +2153,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2145,6 +2200,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2191,6 +2247,7 @@
           "button \"Add\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2240,6 +2297,7 @@
           "button \"Add\" disabled"
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2257,7 +2315,7 @@
       "viewport": "1024x768",
       "scheme": "light",
       "capture": {
-        "status": "200",
+        "status": "",
         "path": "/note/3",
         "title": "Note 3",
         "lang": "en",
@@ -2279,6 +2337,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
@@ -2318,6 +2377,7 @@
           "button \"Copy text\""
         ],
         "images": [],
+        "frames": [],
         "dialogs": [],
         "errors": [],
         "console": [],
